@@ -1,1 +1,312 @@
-1
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRX Subscription</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a10;color:#edf0fa;font-family:Inter,Arial,sans-serif}
+header{height:72px;border-bottom:1px solid #202535;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0d1019}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:#8b78ff}
+.status{font-size:12px;color:#aaa}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+h1{font-size:30px;margin-bottom:8px}
+.subtitle{color:#9299aa;margin-bottom:30px}
+.login,.panel{background:#111621;border:1px solid #242c3d;border-radius:14px;padding:22px;margin-bottom:20px}
+input,select{width:100%;padding:13px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;margin:8px 0 15px;outline:none}
+button{border:0;border-radius:8px;padding:12px 17px;background:#7965f5;color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.red{background:#b83f55}
+button.gray{background:#30394a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.stat{background:#111621;border:1px solid #242c3d;border-radius:12px;padding:20px}
+.stat small{color:#9aa3b5}
+.stat strong{display:block;font-size:27px;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{background:#171e2b}
+.tabs button.active{background:#7965f5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #252c3b}
+th{color:#929bad}
+.muted{color:#9aa3b5}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px;font-size:11px}
+.hidden{display:none!important}
+.message{margin-top:12px;color:#a6aefb;font-size:13px;white-space:pre-wrap}
+a{color:#9c8cff;word-break:break-all}
+@media(max-width:700px){.grid{grid-template-columns:1fr}table{min-width:650px}.tablewrap{overflow:auto}header{padding:0 18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">TRX <span>SUBSCRIPTION</span></div>
+ <div class="status" id="status">● Not connected</div>
+</header>
+
+<main>
+<h1>Dashboard</h1>
+<div class="subtitle">Subscription management system</div>
+
+<section class="login" id="login">
+ <h3>Administrator access</h3>
+ <label>API administrator secret</label>
+ <input id="secret" type="password" placeholder="Enter ADMIN_SECRET">
+ <button onclick="connect()">Connect to API</button>
+ <div class="message" id="loginMessage"></div>
+</section>
+
+<div id="dashboard" class="hidden">
+ <div class="grid">
+  <div class="stat"><small>Total subscriptions</small><strong id="total">0</strong></div>
+  <div class="stat"><small>Active subscriptions</small><strong id="active">0</strong></div>
+  <div class="stat"><small>VPN servers</small><strong id="serversCount">0</strong></div>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="showTab('subscriptions',this)">Subscriptions</button>
+  <button onclick="showTab('servers',this)">VPN Servers</button>
+ </div>
+
+ <section id="subscriptions" class="panel">
+  <h2>Create subscription</h2>
+  <div class="grid">
+   <div>
+    <label>Plan</label>
+    <select id="plan">
+     <option value="1">1 day</option>
+     <option value="7">7 days</option>
+     <option value="30" selected>30 days</option>
+     <option value="90">90 days</option>
+     <option value="lifetime">Lifetime</option>
+    </select>
+   </div>
+   <div>
+    <label>Maximum devices</label>
+    <input id="devices" type="number" min="1" max="10" value="1">
+   </div>
+   <div style="display:flex;align-items:end">
+    <button onclick="createSub()">+ Create key</button>
+   </div>
+  </div>
+  <div class="message" id="createMessage"></div>
+  <h2 style="margin-top:35px">All subscriptions</h2>
+  <button class="gray" onclick="loadAll()">↻ Refresh</button>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>ID</th><th>Status</th><th>Expires</th><th>Created</th><th>Devices</th><th>Actions</th></tr></thead>
+    <tbody id="subsTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section id="servers" class="panel hidden">
+  <h2>Add VPN server</h2>
+  <label>Server name</label>
+  <input id="serverName" placeholder="Example: Germany 01">
+  <label>Protocol</label>
+  <select id="protocol">
+   <option value="mixed">Mixed</option>
+   <option value="vless">VLESS</option>
+   <option value="vmess">VMess</option>
+   <option value="trojan">Trojan</option>
+   <option value="shadowsocks">Shadowsocks</option>
+   <option value="other">Other</option>
+  </select>
+  <label>Configuration</label>
+  <textarea id="config" placeholder="Paste server configuration here" style="width:100%;height:110px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;padding:12px"></textarea>
+  <button onclick="addServer()">+ Add server</button>
+  <div class="message" id="serverMessage"></div>
+  <h2 style="margin-top:35px">Server list</h2>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Protocol</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="serversTable"></tbody>
+   </table>
+  </div>
+ </section>
+</div>
+</main>
+
+<script>
+const API="https://trx-api.bloksibloxysdid.workers.dev";
+let adminSecret="";
+
+async function api(path,options={}){
+ const response=await fetch(API+path,{
+  ...options,
+  headers:{
+   "Content-Type":"application/json",
+   "Authorization":"Bearer "+adminSecret,
+   ...(options.headers||{})
+  }
+ });
+ const text=await response.text();
+ let data;
+ try{data=JSON.parse(text)}catch{data={error:text}}
+ if(!response.ok)throw new Error(data.error||data.message||"HTTP "+response.status);
+ return data;
+}
+
+async function connect(){
+ const input=document.getElementById("secret").value.trim();
+ const msg=document.getElementById("loginMessage");
+ if(!input){msg.textContent="Enter your secret first.";return}
+ adminSecret=input;
+ try{
+  await api("/api/admin/subscriptions");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("status").textContent="● Connected";
+  await loadAll();
+ }catch(e){
+  adminSecret="";
+  msg.textContent="Connection error: "+e.message;
+ }
+}
+
+function showTab(id,button){
+ document.getElementById("subscriptions").classList.toggle("hidden",id!=="subscriptions");
+ document.getElementById("servers").classList.toggle("hidden",id!=="servers");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ if(id==="servers")loadServers();
+}
+
+async function createSub(){
+ const msg=document.getElementById("createMessage");
+ msg.textContent="Creating...";
+ try{
+  const data=await api("/api/admin/subscriptions",{
+   method:"POST",
+   body:JSON.stringify({
+    plan:document.getElementById("plan").value,
+    max_devices:Number(document.getElementById("devices").value)
+   })
+  });
+  msg.innerHTML="";
+  const result=document.createElement("div");
+  result.textContent="Created! Subscription URL: "+data.subscription_url;
+  msg.appendChild(result);
+  const copy=document.createElement("button");
+  copy.textContent="Copy URL";
+  copy.onclick=()=>navigator.clipboard.writeText(data.subscription_url);
+  msg.appendChild(copy);
+  await loadAll();
+ }catch(e){msg.textContent="Error: "+e.message}
+}
+
+async function loadAll(){
+ try{
+  const data=await api("/api/admin/subscriptions");
+  const list=data.subscriptions||[];
+  document.getElementById("total").textContent=list.length;
+  document.getElementById("active").textContent=list.filter(s=>s.status==="active"&&(!s.expires_at||s.expires_at>=Date.now()/1000)).length;
+  document.getElementById("subsTable").innerHTML=list.map(s=>`
+   <tr>
+    <td>${s.id}</td>
+    <td>${escapeHtml(s.status)}</td>
+    <td>${s.expires_at?new Date(s.expires_at*1000).toLocaleDateString():"Lifetime"}</td>
+    <td>${new Date(s.created_at*1000).toLocaleDateString()}</td>
+    <td>${s.max_devices}</td>
+    <td class="actions">
+     <button class="gray" onclick="extendSub(${s.id})">Extend</button>
+     <button class="red" onclick="revokeSub(${s.id})">Block</button>
+     <button class="red" onclick="deleteSub(${s.id})">Delete</button>
+    </td>
+   </tr>`).join("");
+  await loadServers();
+ }catch(e){alert("Loading error: "+e.message)}
+}
+
+async function extendSub(id){
+ const days=prompt("How many days to add?");
+ if(days===null)return;
+ try{
+  await api("/api/admin/subscriptions/"+id+"/extend",{
+   method:"POST",body:JSON.stringify({days:Number(days)})
+  });
+  await loadAll();
+ }catch(e){alert(e.message)}
+}
+
+async function revokeSub(id){
+ if(!confirm("Block subscription #"+id+"?"))return;
+ try{
+  await api("/api/admin/subscriptions/"+id+"/revoke",{method:"POST"});
+  await loadAll();
+ }catch(e){alert(e.message)}
+}
+
+async function deleteSub(id){
+ if(!confirm("Permanently delete subscription #"+id+"?"))return;
+ try{
+  await api("/api/admin/subscriptions/"+id,{method:"DELETE"});
+  await loadAll();
+ }catch(e){alert(e.message)}
+}
+
+async function addServer(){
+ const msg=document.getElementById("serverMessage");
+ try{
+  await api("/api/admin/servers",{
+   method:"POST",
+   body:JSON.stringify({
+    name:document.getElementById("serverName").value,
+    protocol:document.getElementById("protocol").value,
+    config:document.getElementById("config").value
+   })
+  });
+  msg.textContent="Server added successfully.";
+  document.getElementById("serverName").value="";
+  document.getElementById("config").value="";
+  await loadServers();
+ }catch(e){msg.textContent="Error: "+e.message}
+}
+
+async function loadServers(){
+ try{
+  const data=await api("/api/admin/servers");
+  const list=data.servers||[];
+  document.getElementById("serversCount").textContent=list.filter(s=>s.enabled).length;
+  document.getElementById("serversTable").innerHTML=list.map(s=>`
+   <tr>
+    <td>${s.id}</td>
+    <td>${escapeHtml(s.name)}</td>
+    <td>${escapeHtml(s.protocol)}</td>
+    <td>${s.enabled?"Enabled":"Disabled"}</td>
+    <td class="actions">
+     <button class="gray" onclick="toggleServer(${s.id},${!s.enabled})">${s.enabled?"Disable":"Enable"}</button>
+     <button class="red" onclick="deleteServer(${s.id})">Delete</button>
+    </td>
+   </tr>`).join("");
+ }catch(e){console.error(e)}
+}
+
+async function toggleServer(id,enabled){
+ try{
+  await api("/api/admin/servers/"+id,{
+   method:"PATCH",body:JSON.stringify({enabled})
+  });
+  await loadServers();
+ }catch(e){alert(e.message)}
+}
+
+async function deleteServer(id){
+ if(!confirm("Delete this server?"))return;
+ try{
+  await api("/api/admin/servers/"+id,{method:"DELETE"});
+  await loadServers();
+ }catch(e){alert(e.message)}
+}
+
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+</script>
+</body>
+</html>
