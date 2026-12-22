@@ -4,23 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRX Subscription</title>
+<title>BLACKS VPN — Admin Panel</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080a10;color:#edf0fa;font-family:Inter,Arial,sans-serif}
 header{height:72px;border-bottom:1px solid #202535;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0d1019}
 .logo{font-size:21px;font-weight:800;letter-spacing:1px}.logo span{color:#8b78ff}
 .status{font-size:12px;color:#aaa}
-main{max-width:1200px;margin:40px auto;padding:0 20px}
+main{max-width:1250px;margin:40px auto;padding:0 20px}
 h1{font-size:30px;margin-bottom:8px}.subtitle{color:#9299aa;margin-bottom:30px}
 .login,.panel{background:#111621;border:1px solid #242c3d;border-radius:14px;padding:22px;margin-bottom:20px}
 input,select,textarea{width:100%;padding:13px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;margin:8px 0 15px;outline:none;font:inherit}
 textarea{resize:vertical}
-button{border:0;border-radius:8px;padding:12px 17px;background:#7965f5;color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.red{background:#b83f55}button.gray{background:#30394a}
+button{border:0;border-radius:8px;padding:12px 17px;background:#7965f5;color:white;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.red{background:#b83f55}
+button.gray{background:#30394a}
 button.green{background:#267c59}
+button.blue{background:#2568a9}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
 .stat{background:#111621;border:1px solid #242c3d;border-radius:12px;padding:20px}
 .stat small{color:#9aa3b5}.stat strong{display:block;font-size:27px;margin-top:12px}
@@ -29,9 +32,11 @@ button.green{background:#267c59}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #252c3b;vertical-align:middle}
 th{color:#929bad}
-.muted{color:#9aa3b5}.actions{display:flex;gap:6px;flex-wrap:wrap}
+.muted{color:#9aa3b5}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
 .actions button{padding:8px 10px;font-size:11px}
-.hidden{display:none!important}.message{margin-top:12px;color:#a6aefb;font-size:13px;white-space:pre-wrap}
+.hidden{display:none!important}
+.message{margin-top:12px;color:#a6aefb;font-size:13px;white-space:pre-wrap}
 a{color:#9c8cff;word-break:break-all}
 .bulk-hint{color:#9aa3b5;font-size:13px;line-height:1.55;margin:5px 0 12px}
 .bulk-area{min-height:155px;font:12px/1.55 Consolas,monospace}
@@ -56,24 +61,71 @@ a{color:#9c8cff;word-break:break-all}
 .status-limited,.status-revoked,.status-expired{color:#ff929f}
 .status-other{color:#e6c27a}
 .form-hint{font-size:12px;color:#929bad;margin-top:-8px;margin-bottom:12px}
+
+/* CONFIG MANAGER */
+.config-toolbar{
+ display:flex;gap:9px;flex-wrap:wrap;margin:15px 0;
+}
+.config-toolbar button{font-size:12px}
+.config-card{
+ background:#0b111c;border:1px solid #27344a;
+ border-radius:11px;padding:15px;margin:12px 0;
+}
+.config-card-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+}
+.config-name{font-weight:800;font-size:14px}
+.config-meta{font-size:11px;color:#8998b0;margin-top:6px}
+.config-actions{display:flex;gap:6px;flex-wrap:wrap}
+.config-actions button{font-size:11px;padding:8px 11px}
+.config-content{
+ margin-top:14px;padding:12px;
+ background:#070b12;border:1px solid #283247;
+ border-radius:8px;
+}
+.config-content textarea{
+ margin:0;min-height:100px;
+ font:11px/1.5 Consolas,monospace;
+ overflow-wrap:anywhere;
+}
+.config-count{
+ color:#aab6cb;font-size:12px;margin-left:auto;
+}
+.config-toolbar input{
+ max-width:260px;margin:0;
+}
+.check-row{
+ display:flex;align-items:center;gap:9px;
+ font-size:12px;color:#b9c3d5;
+}
+.check-row input{width:auto;margin:0}
+.empty-state{
+ text-align:center;padding:30px;color:#8794aa;font-size:13px;
+}
 @media(max-width:700px){
  .grid{grid-template-columns:1fr}
  table{min-width:850px}
  header{padding:0 18px}
  main{margin:24px auto;padding:0 12px}
  .login,.panel{padding:16px}
+ .config-card-head{align-items:flex-start}
+ .config-toolbar input{max-width:none;width:100%}
 }
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">TRX <span>SUBSCRIPTION</span></div>
+ <div class="logo">BLACKS <span>VPN</span></div>
  <div class="status" id="status">● Not connected</div>
 </header>
 
 <main>
+
 <h1>Dashboard</h1>
-<div class="subtitle">Subscription management system</div>
+<div class="subtitle">BLACKS VPN Subscription Management</div>
 
 <section class="login" id="login">
  <h3>Administrator access</h3>
@@ -86,17 +138,30 @@ a{color:#9c8cff;word-break:break-all}
 <div id="dashboard" class="hidden">
 
  <div class="grid">
-  <div class="stat"><small>Total subscriptions</small><strong id="total">0</strong></div>
-  <div class="stat"><small>Active subscriptions</small><strong id="active">0</strong></div>
-  <div class="stat"><small>VPN servers</small><strong id="serversCount">0</strong></div>
+  <div class="stat">
+   <small>Total subscriptions</small>
+   <strong id="total">0</strong>
+  </div>
+  <div class="stat">
+   <small>Active subscriptions</small>
+   <strong id="active">0</strong>
+  </div>
+  <div class="stat">
+   <small>VPN servers</small>
+   <strong id="serversCount">0</strong>
+  </div>
  </div>
 
  <div class="tabs">
   <button class="active" onclick="showTab('subscriptions',this)">Subscriptions</button>
   <button onclick="showTab('servers',this)">VPN Servers</button>
+  <button onclick="showTab('configs',this)">Configurations</button>
  </div>
 
+ <!-- SUBSCRIPTIONS -->
+
  <section id="subscriptions" class="panel">
+
   <h2>Create subscription</h2>
 
   <div class="grid">
@@ -118,7 +183,7 @@ a{color:#9c8cff;word-break:break-all}
 
    <div>
     <label>Traffic limit (GB)</label>
-    <input id="trafficLimit" type="number" min="0" step="1" value="100" placeholder="100">
+    <input id="trafficLimit" type="number" min="0" step="1" value="100">
     <div class="form-hint">0 = Unlimited traffic</div>
    </div>
   </div>
@@ -147,19 +212,21 @@ a{color:#9c8cff;word-break:break-all}
   </div>
  </section>
 
+ <!-- SERVERS -->
+
  <section id="servers" class="panel hidden">
+
   <h2>Массовое добавление серверов</h2>
 
   <div class="bulk-hint">
-   Вставь конфиги построчно — VLESS, VMess, Trojan, Shadowsocks или Hysteria2.
-   Админка попробует определить страну по адресу сервера и создаст имя
-   <b>🇨🇭 Швейцария I Блакс впн 🔒</b>.
-   Один конфиг — одна строка.
-   Геолокация определяется по IP-адресу сервера через несколько независимых сервисов.
+   Вставь конфиги построчно — VLESS, VMess, Trojan,
+   Shadowsocks или Hysteria2. Один конфиг — одна строка.
+   Страна определяется по адресу сервера.
   </div>
 
   <label>VPN-конфигурации</label>
-  <textarea id="bulkConfigs" class="bulk-area" spellcheck="false" placeholder="vless://...&#10;vmess://...&#10;ss://...&#10;hysteria2://..."></textarea>
+  <textarea id="bulkConfigs" class="bulk-area" spellcheck="false"
+   placeholder="vless://...&#10;vmess://...&#10;ss://...&#10;hysteria2://..."></textarea>
 
   <div class="bulk-buttons">
    <button onclick="previewBulk()">Определить страны и показать</button>
@@ -194,22 +261,79 @@ a{color:#9c8cff;word-break:break-all}
   <div class="message" id="serverMessage"></div>
 
   <h2 style="margin-top:35px">Server list</h2>
+  <button class="gray" onclick="loadServers()">↻ Refresh</button>
+
   <div class="tablewrap">
    <table>
     <thead>
-     <tr><th>ID</th><th>Name</th><th>Protocol</th><th>Status</th><th>Actions</th></tr>
+     <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Protocol</th>
+      <th>Status</th>
+      <th>Actions</th>
+     </tr>
     </thead>
     <tbody id="serversTable"></tbody>
    </table>
   </div>
+
  </section>
+
+ <!-- CONFIGURATIONS -->
+
+ <section id="configs" class="panel hidden">
+
+  <h2>Configuration Manager</h2>
+
+  <div class="bulk-hint">
+   Просмотр и копирование сохранённых конфигураций.
+   Можно скопировать один сервер или сразу все серверы.
+  </div>
+
+  <div class="config-toolbar">
+   <button class="green" onclick="copyAllServers(false)">
+    Copy ALL servers
+   </button>
+
+   <button class="blue" onclick="copyAllServers(true)">
+    Copy ENABLED only
+   </button>
+
+   <button class="gray" onclick="loadServers()">
+    ↻ Refresh
+   </button>
+  </div>
+
+  <div class="config-toolbar">
+   <input id="configSearch" placeholder="Search server..." oninput="renderConfigs()">
+
+   <label class="check-row">
+    <input type="checkbox" id="showDisabled" checked onchange="renderConfigs()">
+    Show disabled servers
+   </label>
+
+   <div class="config-count" id="configCount">0 servers</div>
+  </div>
+
+  <div id="configList">
+   <div class="empty-state">Loading configurations...</div>
+  </div>
+
+  <div class="message" id="copyMessage"></div>
+
+ </section>
+
 </div>
 </main>
 
 <script>
 const API="https://trx-api.bloksibloxysdid.workers.dev";
+
 let adminSecret="";
 let bulkPrepared=[];
+let serverList=[];
+let serverConfigs=new Map();
 
 async function api(path,options={}){
  const response=await fetch(API+path,{
@@ -223,17 +347,61 @@ async function api(path,options={}){
 
  const body=await response.text();
  let data;
- try{data=JSON.parse(body)}catch{data={error:body}}
 
- if(!response.ok)throw new Error(data.error||data.message||"HTTP "+response.status);
+ try{data=JSON.parse(body)}
+ catch{data={error:body}}
+
+ if(!response.ok){
+  throw new Error(data.error||data.message||"HTTP "+response.status);
+ }
+
  return data;
+}
+
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+async function copyText(value){
+ if(!value)throw new Error("Configuration is empty");
+
+ try{
+  await navigator.clipboard.writeText(value);
+ }catch(e){
+  const area=document.createElement("textarea");
+  area.value=value;
+  area.style.position="fixed";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.select();
+
+  const copied=document.execCommand("copy");
+  area.remove();
+
+  if(!copied)throw new Error("Clipboard unavailable");
+ }
+}
+
+function setCopyMessage(message,error=false){
+ const el=document.getElementById("copyMessage");
+ el.textContent=message;
+ el.style.color=error?"#ff929f":"#8fe0b2";
 }
 
 async function connect(){
  const input=document.getElementById("secret").value.trim();
  const msg=document.getElementById("loginMessage");
 
- if(!input){msg.textContent="Enter your secret first.";return}
+ if(!input){
+  msg.textContent="Enter your secret first.";
+  return;
+ }
 
  adminSecret=input;
 
@@ -245,6 +413,7 @@ async function connect(){
   document.getElementById("status").textContent="● Connected";
 
   await loadAll();
+
  }catch(e){
   adminSecret="";
   msg.textContent="Connection error: "+e.message;
@@ -252,13 +421,14 @@ async function connect(){
 }
 
 function showTab(id,button){
- document.getElementById("subscriptions").classList.toggle("hidden",id!=="subscriptions");
- document.getElementById("servers").classList.toggle("hidden",id!=="servers");
+ ["subscriptions","servers","configs"].forEach(name=>{
+  document.getElementById(name).classList.toggle("hidden",name!==id);
+ });
 
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
 
- if(id==="servers")loadServers();
+ if(id==="servers"||id==="configs")loadServers();
 }
 
 function bytesToGB(bytes){
@@ -279,8 +449,8 @@ function trafficHTML(s){
 
  const percent=Math.min(100,Math.max(0,used/limit*100));
  const remaining=Math.max(0,limit-used);
- let color="";
 
+ let color="";
  if(percent>=90)color="danger";
  else if(percent>=70)color="warning";
 
@@ -302,15 +472,18 @@ function statusHTML(status){
   active:"Активна",
   limited:"Лимит исчерпан",
   revoked:"Заблокирована",
+  blocked:"Заблокирована",
   expired:"Истекла"
  };
 
  let cls="status-other";
  if(status==="active")cls="status-active";
- if(["limited","revoked","expired"].includes(status))cls="status-limited";
+ if(["limited","revoked","blocked","expired"].includes(status))cls="status-limited";
 
  return `<span class="${cls}">${escapeHtml(map[status]||status)}</span>`;
 }
+
+/* SUBSCRIPTIONS */
 
 async function createSub(){
  const msg=document.getElementById("createMessage");
@@ -342,10 +515,11 @@ async function createSub(){
   const copy=document.createElement("button");
   copy.textContent="Copy URL";
   copy.style.marginTop="10px";
-  copy.onclick=()=>navigator.clipboard.writeText(data.subscription_url);
+  copy.onclick=()=>copyText(data.subscription_url);
   msg.appendChild(copy);
 
   await loadAll();
+
  }catch(e){
   msg.textContent="Error: "+e.message;
  }
@@ -380,6 +554,7 @@ async function loadAll(){
   `).join("");
 
   await loadServers();
+
  }catch(e){
   alert("Loading error: "+e.message);
  }
@@ -424,7 +599,6 @@ async function resetTraffic(id){
   await api("/api/admin/subscriptions/"+id+"/reset-traffic",{
    method:"POST"
   });
-
   alert("Использованный трафик сброшен.");
   await loadAll();
  }catch(e){
@@ -437,7 +611,8 @@ async function extendSub(id){
  if(days===null)return;
 
  const amount=Number(days);
- if(!Number.isFinite(amount)||amount<=0){
+
+ if(!Number.isInteger(amount)||amount<=0){
   alert("Укажи корректное количество дней.");
   return;
  }
@@ -447,7 +622,6 @@ async function extendSub(id){
    method:"POST",
    body:JSON.stringify({days:amount})
   });
-
   await loadAll();
  }catch(e){
   alert(e.message);
@@ -461,7 +635,6 @@ async function revokeSub(id){
   await api("/api/admin/subscriptions/"+id+"/revoke",{
    method:"POST"
   });
-
   await loadAll();
  }catch(e){
   alert(e.message);
@@ -475,12 +648,13 @@ async function deleteSub(id){
   await api("/api/admin/subscriptions/"+id,{
    method:"DELETE"
   });
-
   await loadAll();
  }catch(e){
   alert(e.message);
  }
 }
+
+/* SERVER MANAGEMENT */
 
 async function addServer(){
  const msg=document.getElementById("serverMessage");
@@ -501,6 +675,7 @@ async function addServer(){
   document.getElementById("config").value="";
 
   await loadServers();
+
  }catch(e){
   msg.textContent="Error: "+e.message;
  }
@@ -511,8 +686,15 @@ async function loadServers(){
   const data=await api("/api/admin/servers");
   const list=data.servers||[];
 
+  serverList=list;
+  serverConfigs.clear();
+
+  list.forEach(s=>{
+   serverConfigs.set(String(s.id),s.config||"");
+  });
+
   document.getElementById("serversCount").textContent=
-   list.filter(s=>s.enabled).length;
+   list.filter(s=>!!s.enabled).length;
 
   document.getElementById("serversTable").innerHTML=list.map(s=>`
    <tr>
@@ -521,11 +703,21 @@ async function loadServers(){
     <td>${escapeHtml(s.protocol)}</td>
     <td>${s.enabled?"Enabled":"Disabled"}</td>
     <td class="actions">
+     <button class="green" onclick="copyServer(${Number(s.id)})">Copy</button>
+     <button class="gray" onclick="toggleServerConfig(${Number(s.id)})">Show / Hide</button>
      <button class="gray" onclick="toggleServer(${Number(s.id)},${!s.enabled})">${s.enabled?"Disable":"Enable"}</button>
      <button class="red" onclick="deleteServer(${Number(s.id)})">Delete</button>
     </td>
    </tr>
+   <tr id="config-row-${Number(s.id)}" class="hidden">
+    <td colspan="5">
+     <textarea readonly style="min-height:100px;font:11px Consolas,monospace">${escapeHtml(s.config||"")}</textarea>
+    </td>
+   </tr>
   `).join("");
+
+  renderConfigs();
+
  }catch(e){
   console.error(e);
  }
@@ -551,32 +743,154 @@ async function deleteServer(id){
   await api("/api/admin/servers/"+id,{
    method:"DELETE"
   });
-
   await loadServers();
  }catch(e){
   alert(e.message);
  }
 }
 
-/* Массовый импорт конфигураций */
+/* CONFIGURATION MANAGER */
+
+function renderConfigs(){
+ const search=(document.getElementById("configSearch")?.value||"").toLowerCase();
+ const showDisabled=document.getElementById("showDisabled")?.checked??true;
+
+ const filtered=serverList.filter(s=>{
+  if(!showDisabled&&!s.enabled)return false;
+
+  const query=(String(s.name)+" "+String(s.protocol)+" "+String(s.id)).toLowerCase();
+  return query.includes(search);
+ });
+
+ document.getElementById("configCount").textContent=
+  filtered.length+" / "+serverList.length+" servers";
+
+ const container=document.getElementById("configList");
+
+ if(!filtered.length){
+  container.innerHTML='<div class="empty-state">Серверы не найдены.</div>';
+  return;
+ }
+
+ container.innerHTML=filtered.map(s=>`
+  <div class="config-card">
+   <div class="config-card-head">
+    <div>
+     <div class="config-name">
+      #${escapeHtml(s.id)} · ${escapeHtml(s.name)}
+     </div>
+     <div class="config-meta">
+      ${escapeHtml(s.protocol.toUpperCase())} ·
+      ${s.enabled?"Enabled":"Disabled"} ·
+      ${(serverConfigs.get(String(s.id))||"").length} characters
+     </div>
+    </div>
+
+    <div class="config-actions">
+     <button class="green" onclick="copyServer(${Number(s.id)})">
+      Copy
+     </button>
+
+     <button class="gray" onclick="toggleConfigCard(${Number(s.id)})">
+      Show / Hide
+     </button>
+    </div>
+   </div>
+
+   <div id="config-content-${Number(s.id)}" class="config-content hidden">
+    <textarea id="config-text-${Number(s.id)}" readonly
+     spellcheck="false">${escapeHtml(serverConfigs.get(String(s.id))||"")}</textarea>
+    <div class="config-actions" style="margin-top:9px">
+     <button class="green" onclick="copyServer(${Number(s.id)})">
+      Copy configuration
+     </button>
+    </div>
+   </div>
+  </div>
+ `).join("");
+}
+
+function toggleConfigCard(id){
+ const el=document.getElementById("config-content-"+id);
+ if(el)el.classList.toggle("hidden");
+}
+
+function toggleServerConfig(id){
+ const row=document.getElementById("config-row-"+id);
+ if(row)row.classList.toggle("hidden");
+}
+
+async function copyServer(id){
+ try{
+  const config=serverConfigs.get(String(id));
+
+  if(!config||!config.trim()){
+   throw new Error("Конфигурация не найдена.");
+  }
+
+  await copyText(config);
+
+  const server=serverList.find(s=>String(s.id)===String(id));
+
+  setCopyMessage(
+   "✓ Скопирован сервер #"+id+" — "+(server?.name||"Server")
+  );
+
+ }catch(e){
+  setCopyMessage("Ошибка: "+e.message,true);
+ }
+}
+
+async function copyAllServers(enabledOnly=false){
+ try{
+  const list=serverList.filter(s=>{
+   const config=serverConfigs.get(String(s.id));
+   return config&&config.trim()&&(!enabledOnly||!!s.enabled);
+  });
+
+  if(!list.length){
+   throw new Error("Нет конфигураций для копирования.");
+  }
+
+  const configs=list.map(s=>serverConfigs.get(String(s.id)));
+
+  await copyText(configs.join("\n"));
+
+  setCopyMessage(
+   "✓ Скопировано конфигураций: "+configs.length+
+   (enabledOnly?" (только включённые)":" (все серверы)")
+  );
+
+ }catch(e){
+  setCopyMessage("Ошибка: "+e.message,true);
+ }
+}
+
+/* BULK IMPORT */
 
 const countryNames={
- AD:"Андорра",AE:"ОАЭ",AL:"Албания",AM:"Армения",AR:"Аргентина",AT:"Австрия",AU:"Австралия",
- AZ:"Азербайджан",BA:"Босния и Герцеговина",BE:"Бельгия",BG:"Болгария",BR:"Бразилия",BY:"Беларусь",
- CA:"Канада",CH:"Швейцария",CL:"Чили",CN:"Китай",CO:"Колумбия",CR:"Коста-Рика",CY:"Кипр",
- CZ:"Чехия",DE:"Германия",DK:"Дания",EE:"Эстония",EG:"Египет",ES:"Испания",FI:"Финляндия",
- FR:"Франция",GB:"Великобритания",GE:"Грузия",GR:"Греция",HK:"Гонконг",HR:"Хорватия",
- HU:"Венгрия",ID:"Индонезия",IE:"Ирландия",IL:"Израиль",IN:"Индия",IS:"Исландия",IT:"Италия",
- JP:"Япония",KG:"Кыргызстан",KR:"Южная Корея",KZ:"Казахстан",LT:"Литва",LU:"Люксембург",
- LV:"Латвия",MD:"Молдова",MX:"Мексика",MY:"Малайзия",NL:"Нидерланды",NO:"Норвегия",
- NZ:"Новая Зеландия",PL:"Польша",PT:"Португалия",RO:"Румыния",RS:"Сербия",RU:"Россия",
- SE:"Швеция",SG:"Сингапур",SI:"Словения",SK:"Словакия",TH:"Таиланд",TR:"Турция",
- UA:"Украина",US:"США",UZ:"Узбекистан",VN:"Вьетнам",ZA:"ЮАР"
+ AD:"Андорра",AE:"ОАЭ",AL:"Албания",AM:"Армения",AR:"Аргентина",
+ AT:"Австрия",AU:"Австралия",AZ:"Азербайджан",BE:"Бельгия",
+ BG:"Болгария",BR:"Бразилия",BY:"Беларусь",CA:"Канада",
+ CH:"Швейцария",CL:"Чили",CN:"Китай",CY:"Кипр",CZ:"Чехия",
+ DE:"Германия",DK:"Дания",EE:"Эстония",ES:"Испания",FI:"Финляндия",
+ FR:"Франция",GB:"Великобритания",GE:"Грузия",GR:"Греция",
+ HK:"Гонконг",HR:"Хорватия",HU:"Венгрия",ID:"Индонезия",
+ IE:"Ирландия",IL:"Израиль",IN:"Индия",IS:"Исландия",
+ IT:"Италия",JP:"Япония",KZ:"Казахстан",LT:"Литва",
+ LU:"Люксембург",LV:"Латвия",MD:"Молдова",MX:"Мексика",
+ MY:"Малайзия",NL:"Нидерланды",NO:"Норвегия",NZ:"Новая Зеландия",
+ PL:"Польша",PT:"Португалия",RO:"Румыния",RS:"Сербия",
+ RU:"Россия",SE:"Швеция",SG:"Сингапур",SI:"Словения",
+ SK:"Словакия",TH:"Таиланд",TR:"Турция",UA:"Украина",
+ US:"США",UZ:"Узбекистан",VN:"Вьетнам",ZA:"ЮАР"
 };
 
 function countryFlag(code){
  if(!code||code.length!==2)return "🌐";
- return String.fromCodePoint(...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0)));
+ return String.fromCodePoint(
+  ...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0))
+ );
 }
 
 function protocolOf(line){
@@ -587,7 +901,6 @@ function protocolOf(line){
 
  return ({
   ss:"shadowsocks",
-  socks:"other",
   hysteria:"hysteria2",
   hy2:"hysteria2"
  }[p]||p);
@@ -597,14 +910,10 @@ function decodeBase64(value){
  try{
   let s=value.replace(/-/g,"+").replace(/_/g,"/");
   while(s.length%4)s+="=";
-
   const binary=atob(s);
   const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-
   return new TextDecoder().decode(bytes);
- }catch{
-  return "";
- }
+ }catch{return ""}
 }
 
 function getHost(line){
@@ -621,107 +930,75 @@ function getHost(line){
    if(!raw.includes("@"))raw=decodeBase64(raw);
 
    if(raw.includes("@")){
-    return raw.slice(raw.lastIndexOf("@")+1).split(":")[0].replace(/^\[|\]$/g,"");
-   }
-
-   const decoded=decodeBase64(raw);
-
-   if(decoded.includes("@")){
-    return decoded.slice(decoded.lastIndexOf("@")+1).split(":")[0];
+    return raw.slice(raw.lastIndexOf("@")+1)
+     .split(":")[0].replace(/^\[|\]$/g,"");
    }
   }
 
-  const u=new URL(line.trim());
-  return u.hostname;
- }catch{
-  return "";
- }
+  return new URL(line.trim()).hostname;
+ }catch{return ""}
 }
 
 const geoCache=new Map();
 
-async function geoFetch(url,timeoutMs=9000){
+async function geoFetch(url){
  const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ const timer=setTimeout(()=>controller.abort(),9000);
 
  try{
   const response=await fetch(url,{
-   method:"GET",
    mode:"cors",
    cache:"no-store",
-   headers:{"Accept":"application/json"},
    signal:controller.signal
   });
 
   if(!response.ok)throw new Error("HTTP "+response.status);
-
   return await response.json();
+
  }finally{
   clearTimeout(timer);
  }
 }
 
 async function locateCountry(host){
- if(!host)throw new Error("Не удалось извлечь адрес сервера");
+ if(!host)throw new Error("Не удалось извлечь адрес");
 
- const normalized=host.trim().replace(/^\[|\]$/g,"");
-
- if(geoCache.has(normalized))return geoCache.get(normalized);
+ if(geoCache.has(host))return geoCache.get(host);
 
  const providers=[
   async()=>{
-   const data=await geoFetch("https://ipwho.is/"+encodeURIComponent(normalized));
-
-   if(data.success===false||!data.country_code){
-    throw new Error(data.message||"ipwho.is: страна не найдена");
-   }
-
-   return {
-    code:String(data.country_code).toUpperCase(),
-    name:data.country||""
-   };
+   const d=await geoFetch("https://ipwho.is/"+encodeURIComponent(host));
+   if(d.success===false||!d.country_code)throw Error("ipwho.is");
+   return {code:d.country_code,name:d.country};
   },
   async()=>{
-   const data=await geoFetch("https://ipapi.co/"+encodeURIComponent(normalized)+"/json/");
-
-   if(data.error||!data.country_code){
-    throw new Error(data.reason||"ipapi.co: страна не найдена");
-   }
-
-   return {
-    code:String(data.country_code).toUpperCase(),
-    name:data.country_name||""
-   };
+   const d=await geoFetch("https://ipapi.co/"+encodeURIComponent(host)+"/json/");
+   if(d.error||!d.country_code)throw Error("ipapi.co");
+   return {code:d.country_code,name:d.country_name};
   }
  ];
-
- const errors=[];
 
  for(const provider of providers){
   try{
    const result=await provider();
-   const code=result.code;
+   const code=result.code.toUpperCase();
 
    const country={
     code,
     name:countryNames[code]||result.name||code
    };
 
-   geoCache.set(normalized,country);
+   geoCache.set(host,country);
    return country;
-  }catch(e){
-   errors.push(e.name==="AbortError"?"тайм-аут":e.message);
-  }
+  }catch(e){}
  }
 
- throw new Error("Сервисы геолокации недоступны: "+errors.join("; "));
+ throw new Error("Не удалось определить страну");
 }
 
 function parseLines(){
  return document.getElementById("bulkConfigs").value
-  .split(/\r?\n/)
-  .map(x=>x.trim())
-  .filter(Boolean);
+  .split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 }
 
 async function previewBulk(){
@@ -738,7 +1015,7 @@ async function previewBulk(){
   return;
  }
 
- msg.textContent="Определяю страны по IP-адресам...";
+ msg.textContent="Определяю страны...";
  preview.classList.remove("hidden");
 
  preview.innerHTML=
@@ -752,35 +1029,27 @@ async function previewBulk(){
   const host=getHost(config);
 
   let country={code:"",name:"Неизвестная страна"};
-  let error="";
 
   try{
    country=await locateCountry(host);
-  }catch(e){
-   error=e.message;
-  }
+  }catch(e){}
 
   const name=countryFlag(country.code)+" "+country.name+" I Блакс впн 🔒";
 
   bulkPrepared.push({
-   config,
-   protocol,
-   name,
-   host,
-   ok:!!country.code
+   config,protocol,name,host,ok:!!country.code
   });
 
   const row=document.createElement("div");
   row.className="preview-row";
 
   const left=document.createElement("div");
-
   const title=document.createElement("b");
   title.textContent=name;
   left.appendChild(title);
 
   const detail=document.createElement("small");
-  detail.textContent=protocol.toUpperCase()+" · "+(host||"Адрес не распознан")+(error?" · "+error:"");
+  detail.textContent=protocol.toUpperCase()+" · "+(host||"Адрес не распознан");
   left.appendChild(detail);
 
   const state=document.createElement("span");
@@ -797,7 +1066,7 @@ async function previewBulk(){
 
  msg.textContent=
   "Готово: "+lines.length+
-  " конфигураций. Страна определена: "+found+
+  ". Страна определена: "+found+
   ". Не определена: "+(lines.length-found)+".";
 
  document.getElementById("bulkAddButton").disabled=false;
@@ -806,20 +1075,19 @@ async function previewBulk(){
 async function addBulk(){
  if(!bulkPrepared.length){
   document.getElementById("bulkMessage").textContent=
-   "Сначала нажми «Определить страны и показать».";
+   "Сначала определи страны.";
   return;
  }
+
+ if(!confirm("Добавить "+bulkPrepared.length+" конфигураций?"))return;
 
  const button=document.getElementById("bulkAddButton");
  const msg=document.getElementById("bulkMessage");
  const bar=document.getElementById("bulkProgress");
 
- if(!confirm("Добавить "+bulkPrepared.length+" конфигураций в базу?"))return;
-
  button.disabled=true;
 
- let added=0;
- let failed=0;
+ let added=0,failed=0;
  const errors=[];
 
  for(let i=0;i<bulkPrepared.length;i++){
@@ -834,7 +1102,6 @@ async function addBulk(){
      config:item.config
     })
    });
-
    added++;
   }catch(e){
    failed++;
@@ -842,10 +1109,7 @@ async function addBulk(){
   }
 
   bar.style.width=((i+1)/bulkPrepared.length*100)+"%";
-
-  msg.textContent=
-   "Добавлено "+added+" из "+bulkPrepared.length+
-   " · ошибок "+failed;
+  msg.textContent="Добавлено "+added+" · Ошибок "+failed;
  }
 
  msg.textContent=
@@ -854,6 +1118,7 @@ async function addBulk(){
   (errors.length?"\n"+errors.slice(0,8).join("\n"):"");
 
  button.disabled=false;
+ bulkPrepared=[];
  await loadServers();
 }
 
@@ -866,15 +1131,6 @@ function clearBulk(){
  bulkPrepared=[];
 }
 
-function escapeHtml(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
 </script>
 </body>
 </html>
