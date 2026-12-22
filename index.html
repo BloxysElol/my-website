@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,35 +8,35 @@
 *{box-sizing:border-box}
 body{margin:0;background:#080a10;color:#edf0fa;font-family:Inter,Arial,sans-serif}
 header{height:72px;border-bottom:1px solid #202535;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0d1019}
-.logo{font-size:21px;font-weight:800;letter-spacing:1px}
-.logo span{color:#8b78ff}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}.logo span{color:#8b78ff}
 .status{font-size:12px;color:#aaa}
 main{max-width:1100px;margin:40px auto;padding:0 20px}
-h1{font-size:30px;margin-bottom:8px}
-.subtitle{color:#9299aa;margin-bottom:30px}
+h1{font-size:30px;margin-bottom:8px}.subtitle{color:#9299aa;margin-bottom:30px}
 .login,.panel{background:#111621;border:1px solid #242c3d;border-radius:14px;padding:22px;margin-bottom:20px}
-input,select{width:100%;padding:13px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;margin:8px 0 15px;outline:none}
+input,select,textarea{width:100%;padding:13px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;margin:8px 0 15px;outline:none;font:inherit}
+textarea{resize:vertical}
 button{border:0;border-radius:8px;padding:12px 17px;background:#7965f5;color:white;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-button.red{background:#b83f55}
-button.gray{background:#30394a}
+button:hover{filter:brightness(1.15)}button.red{background:#b83f55}button.gray{background:#30394a}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
 .stat{background:#111621;border:1px solid #242c3d;border-radius:12px;padding:20px}
-.stat small{color:#9aa3b5}
-.stat strong{display:block;font-size:27px;margin-top:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tabs button{background:#171e2b}
-.tabs button.active{background:#7965f5}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #252c3b}
-th{color:#929bad}
-.muted{color:#9aa3b5}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button{padding:8px 10px;font-size:11px}
-.hidden{display:none!important}
-.message{margin-top:12px;color:#a6aefb;font-size:13px;white-space:pre-wrap}
+.stat small{color:#9aa3b5}.stat strong{display:block;font-size:27px;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button{background:#171e2b}.tabs button.active{background:#7965f5}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #252c3b}th{color:#929bad}
+.muted{color:#9aa3b5}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:11px}
+.hidden{display:none!important}.message{margin-top:12px;color:#a6aefb;font-size:13px;white-space:pre-wrap}
 a{color:#9c8cff;word-break:break-all}
-@media(max-width:700px){.grid{grid-template-columns:1fr}table{min-width:650px}.tablewrap{overflow:auto}header{padding:0 18px}}
+.bulk-hint{color:#9aa3b5;font-size:13px;line-height:1.55;margin:5px 0 12px}
+.bulk-area{min-height:155px;font:12px/1.55 Consolas,monospace}
+.preview{margin-top:15px;border:1px solid #283247;border-radius:10px;overflow:hidden}
+.preview-head{padding:12px 14px;background:#151d2b;display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.preview-list{max-height:250px;overflow:auto}
+.preview-row{padding:10px 14px;border-top:1px solid #252c3b;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.preview-row small{color:#9aa3b5;display:block;margin-top:4px;word-break:break-all}
+.good{color:#8fe0b2}.bad{color:#ff929f}.bulk-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.progress{height:6px;background:#242c3d;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;width:0;background:#8b78ff;transition:width .2s}
+.tablewrap{overflow:auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}table{min-width:650px}header{padding:0 18px}main{margin:24px auto;padding:0 12px}.login,.panel{padding:16px}}
 </style>
 </head>
 <body>
@@ -45,11 +44,9 @@ a{color:#9c8cff;word-break:break-all}
  <div class="logo">TRX <span>SUBSCRIPTION</span></div>
  <div class="status" id="status">● Not connected</div>
 </header>
-
 <main>
 <h1>Dashboard</h1>
 <div class="subtitle">Subscription management system</div>
-
 <section class="login" id="login">
  <h3>Administrator access</h3>
  <label>API administrator secret</label>
@@ -64,7 +61,6 @@ a{color:#9c8cff;word-break:break-all}
   <div class="stat"><small>Active subscriptions</small><strong id="active">0</strong></div>
   <div class="stat"><small>VPN servers</small><strong id="serversCount">0</strong></div>
  </div>
-
  <div class="tabs">
   <button class="active" onclick="showTab('subscriptions',this)">Subscriptions</button>
   <button onclick="showTab('servers',this)">VPN Servers</button>
@@ -73,59 +69,60 @@ a{color:#9c8cff;word-break:break-all}
  <section id="subscriptions" class="panel">
   <h2>Create subscription</h2>
   <div class="grid">
-   <div>
-    <label>Plan</label>
-    <select id="plan">
-     <option value="1">1 day</option>
-     <option value="7">7 days</option>
-     <option value="30" selected>30 days</option>
-     <option value="90">90 days</option>
+   <div><label>Plan</label><select id="plan">
+     <option value="1">1 day</option><option value="7">7 days</option>
+     <option value="30" selected>30 days</option><option value="90">90 days</option>
      <option value="lifetime">Lifetime</option>
-    </select>
-   </div>
-   <div>
-    <label>Maximum devices</label>
-    <input id="devices" type="number" min="1" max="10" value="1">
-   </div>
-   <div style="display:flex;align-items:end">
-    <button onclick="createSub()">+ Create key</button>
-   </div>
+   </select></div>
+   <div><label>Maximum devices</label><input id="devices" type="number" min="1" max="10" value="1"></div>
+   <div style="display:flex;align-items:end"><button onclick="createSub()">+ Create key</button></div>
   </div>
   <div class="message" id="createMessage"></div>
   <h2 style="margin-top:35px">All subscriptions</h2>
   <button class="gray" onclick="loadAll()">↻ Refresh</button>
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>ID</th><th>Status</th><th>Expires</th><th>Created</th><th>Devices</th><th>Actions</th></tr></thead>
-    <tbody id="subsTable"></tbody>
-   </table>
-  </div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>ID</th><th>Status</th><th>Expires</th><th>Created</th><th>Devices</th><th>Actions</th></tr></thead>
+   <tbody id="subsTable"></tbody>
+  </table></div>
  </section>
 
  <section id="servers" class="panel hidden">
-  <h2>Add VPN server</h2>
-  <label>Server name</label>
-  <input id="serverName" placeholder="Example: Germany 01">
+  <h2>Массовое добавление серверов</h2>
+  <div class="bulk-hint">
+   Вставь конфиги построчно — VLESS, VMess, Trojan, Shadowsocks или Hysteria2.
+   Админка попробует определить страну по адресу сервера и создаст имя
+   <b>🇨🇭 Швейцария I Блакс впн 🔒</b>. Один конфиг — одна строка.
+   Для геолокации используется внешний сервис ipapi.co.
+  </div>
+  <label>VPN-конфигурации</label>
+  <textarea id="bulkConfigs" class="bulk-area" spellcheck="false" placeholder="vless://...&#10;vmess://...&#10;ss://...&#10;hysteria2://..."></textarea>
+  <div class="bulk-buttons">
+   <button onclick="previewBulk()">Определить страны и показать</button>
+   <button class="gray" onclick="clearBulk()">Очистить</button>
+   <button id="bulkAddButton" onclick="addBulk()" disabled>Добавить все серверы</button>
+  </div>
+  <div class="progress"><span id="bulkProgress"></span></div>
+  <div class="message" id="bulkMessage"></div>
+  <div id="bulkPreview" class="preview hidden"></div>
+
+  <h2 style="margin-top:35px">Добавить один сервер вручную</h2>
+  <label>Server name</label><input id="serverName" placeholder="Example: Germany 01">
   <label>Protocol</label>
   <select id="protocol">
-   <option value="mixed">Mixed</option>
-   <option value="vless">VLESS</option>
-   <option value="vmess">VMess</option>
-   <option value="trojan">Trojan</option>
-   <option value="shadowsocks">Shadowsocks</option>
+   <option value="mixed">Mixed</option><option value="vless">VLESS</option>
+   <option value="vmess">VMess</option><option value="trojan">Trojan</option>
+   <option value="shadowsocks">Shadowsocks</option><option value="hysteria2">Hysteria2</option>
    <option value="other">Other</option>
   </select>
   <label>Configuration</label>
-  <textarea id="config" placeholder="Paste server configuration here" style="width:100%;height:110px;background:#090e18;border:1px solid #30394c;border-radius:8px;color:white;padding:12px"></textarea>
+  <textarea id="config" placeholder="Paste server configuration here" style="height:110px"></textarea>
   <button onclick="addServer()">+ Add server</button>
   <div class="message" id="serverMessage"></div>
   <h2 style="margin-top:35px">Server list</h2>
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>ID</th><th>Name</th><th>Protocol</th><th>Status</th><th>Actions</th></tr></thead>
-    <tbody id="serversTable"></tbody>
-   </table>
-  </div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>ID</th><th>Name</th><th>Protocol</th><th>Status</th><th>Actions</th></tr></thead>
+   <tbody id="serversTable"></tbody>
+  </table></div>
  </section>
 </div>
 </main>
@@ -133,26 +130,20 @@ a{color:#9c8cff;word-break:break-all}
 <script>
 const API="https://trx-api.bloksibloxysdid.workers.dev";
 let adminSecret="";
+let bulkPrepared=[];
 
 async function api(path,options={}){
  const response=await fetch(API+path,{
   ...options,
-  headers:{
-   "Content-Type":"application/json",
-   "Authorization":"Bearer "+adminSecret,
-   ...(options.headers||{})
-  }
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminSecret,...(options.headers||{})}
  });
- const text=await response.text();
- let data;
- try{data=JSON.parse(text)}catch{data={error:text}}
+ const body=await response.text();
+ let data;try{data=JSON.parse(body)}catch{data={error:body}}
  if(!response.ok)throw new Error(data.error||data.message||"HTTP "+response.status);
  return data;
 }
-
 async function connect(){
- const input=document.getElementById("secret").value.trim();
- const msg=document.getElementById("loginMessage");
+ const input=document.getElementById("secret").value.trim(),msg=document.getElementById("loginMessage");
  if(!input){msg.textContent="Enter your secret first.";return}
  adminSecret=input;
  try{
@@ -161,151 +152,195 @@ async function connect(){
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("status").textContent="● Connected";
   await loadAll();
- }catch(e){
-  adminSecret="";
-  msg.textContent="Connection error: "+e.message;
- }
+ }catch(e){adminSecret="";msg.textContent="Connection error: "+e.message}
 }
-
 function showTab(id,button){
  document.getElementById("subscriptions").classList.toggle("hidden",id!=="subscriptions");
  document.getElementById("servers").classList.toggle("hidden",id!=="servers");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- if(id==="servers")loadServers();
+ button.classList.add("active");if(id==="servers")loadServers();
 }
-
 async function createSub(){
- const msg=document.getElementById("createMessage");
- msg.textContent="Creating...";
+ const msg=document.getElementById("createMessage");msg.textContent="Creating...";
  try{
-  const data=await api("/api/admin/subscriptions",{
-   method:"POST",
-   body:JSON.stringify({
-    plan:document.getElementById("plan").value,
-    max_devices:Number(document.getElementById("devices").value)
-   })
-  });
+  const data=await api("/api/admin/subscriptions",{method:"POST",body:JSON.stringify({
+   plan:document.getElementById("plan").value,max_devices:Number(document.getElementById("devices").value)
+  })});
   msg.innerHTML="";
-  const result=document.createElement("div");
-  result.textContent="Created! Subscription URL: "+data.subscription_url;
-  msg.appendChild(result);
-  const copy=document.createElement("button");
-  copy.textContent="Copy URL";
-  copy.onclick=()=>navigator.clipboard.writeText(data.subscription_url);
-  msg.appendChild(copy);
+  const result=document.createElement("div");result.textContent="Created! Subscription URL: "+data.subscription_url;msg.appendChild(result);
+  const copy=document.createElement("button");copy.textContent="Copy URL";copy.onclick=()=>navigator.clipboard.writeText(data.subscription_url);msg.appendChild(copy);
   await loadAll();
  }catch(e){msg.textContent="Error: "+e.message}
 }
-
 async function loadAll(){
  try{
-  const data=await api("/api/admin/subscriptions");
-  const list=data.subscriptions||[];
+  const data=await api("/api/admin/subscriptions"),list=data.subscriptions||[];
   document.getElementById("total").textContent=list.length;
   document.getElementById("active").textContent=list.filter(s=>s.status==="active"&&(!s.expires_at||s.expires_at>=Date.now()/1000)).length;
-  document.getElementById("subsTable").innerHTML=list.map(s=>`
-   <tr>
-    <td>${s.id}</td>
-    <td>${escapeHtml(s.status)}</td>
-    <td>${s.expires_at?new Date(s.expires_at*1000).toLocaleDateString():"Lifetime"}</td>
-    <td>${new Date(s.created_at*1000).toLocaleDateString()}</td>
-    <td>${s.max_devices}</td>
-    <td class="actions">
-     <button class="gray" onclick="extendSub(${s.id})">Extend</button>
-     <button class="red" onclick="revokeSub(${s.id})">Block</button>
-     <button class="red" onclick="deleteSub(${s.id})">Delete</button>
-    </td>
-   </tr>`).join("");
+  document.getElementById("subsTable").innerHTML=list.map(s=>`<tr>
+   <td>${escapeHtml(s.id)}</td><td>${escapeHtml(s.status)}</td>
+   <td>${s.expires_at?new Date(s.expires_at*1000).toLocaleDateString():"Lifetime"}</td>
+   <td>${new Date(s.created_at*1000).toLocaleDateString()}</td><td>${escapeHtml(s.max_devices)}</td>
+   <td class="actions"><button class="gray" onclick="extendSub(${Number(s.id)})">Extend</button>
+   <button class="red" onclick="revokeSub(${Number(s.id)})">Block</button>
+   <button class="red" onclick="deleteSub(${Number(s.id)})">Delete</button></td></tr>`).join("");
   await loadServers();
  }catch(e){alert("Loading error: "+e.message)}
 }
-
 async function extendSub(id){
- const days=prompt("How many days to add?");
- if(days===null)return;
- try{
-  await api("/api/admin/subscriptions/"+id+"/extend",{
-   method:"POST",body:JSON.stringify({days:Number(days)})
-  });
-  await loadAll();
- }catch(e){alert(e.message)}
+ const days=prompt("How many days to add?");if(days===null)return;
+ try{await api("/api/admin/subscriptions/"+id+"/extend",{method:"POST",body:JSON.stringify({days:Number(days)})});await loadAll()}catch(e){alert(e.message)}
 }
-
 async function revokeSub(id){
  if(!confirm("Block subscription #"+id+"?"))return;
- try{
-  await api("/api/admin/subscriptions/"+id+"/revoke",{method:"POST"});
-  await loadAll();
- }catch(e){alert(e.message)}
+ try{await api("/api/admin/subscriptions/"+id+"/revoke",{method:"POST"});await loadAll()}catch(e){alert(e.message)}
 }
-
 async function deleteSub(id){
  if(!confirm("Permanently delete subscription #"+id+"?"))return;
- try{
-  await api("/api/admin/subscriptions/"+id,{method:"DELETE"});
-  await loadAll();
- }catch(e){alert(e.message)}
+ try{await api("/api/admin/subscriptions/"+id,{method:"DELETE"});await loadAll()}catch(e){alert(e.message)}
 }
-
 async function addServer(){
  const msg=document.getElementById("serverMessage");
  try{
-  await api("/api/admin/servers",{
-   method:"POST",
-   body:JSON.stringify({
-    name:document.getElementById("serverName").value,
-    protocol:document.getElementById("protocol").value,
-    config:document.getElementById("config").value
-   })
-  });
+  await api("/api/admin/servers",{method:"POST",body:JSON.stringify({
+   name:document.getElementById("serverName").value,protocol:document.getElementById("protocol").value,
+   config:document.getElementById("config").value
+  })});
   msg.textContent="Server added successfully.";
-  document.getElementById("serverName").value="";
-  document.getElementById("config").value="";
+  document.getElementById("serverName").value="";document.getElementById("config").value="";
   await loadServers();
  }catch(e){msg.textContent="Error: "+e.message}
 }
-
 async function loadServers(){
  try{
-  const data=await api("/api/admin/servers");
-  const list=data.servers||[];
+  const data=await api("/api/admin/servers"),list=data.servers||[];
   document.getElementById("serversCount").textContent=list.filter(s=>s.enabled).length;
-  document.getElementById("serversTable").innerHTML=list.map(s=>`
-   <tr>
-    <td>${s.id}</td>
-    <td>${escapeHtml(s.name)}</td>
-    <td>${escapeHtml(s.protocol)}</td>
-    <td>${s.enabled?"Enabled":"Disabled"}</td>
-    <td class="actions">
-     <button class="gray" onclick="toggleServer(${s.id},${!s.enabled})">${s.enabled?"Disable":"Enable"}</button>
-     <button class="red" onclick="deleteServer(${s.id})">Delete</button>
-    </td>
-   </tr>`).join("");
+  document.getElementById("serversTable").innerHTML=list.map(s=>`<tr>
+   <td>${escapeHtml(s.id)}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.protocol)}</td>
+   <td>${s.enabled?"Enabled":"Disabled"}</td><td class="actions">
+   <button class="gray" onclick="toggleServer(${Number(s.id)},${!s.enabled})">${s.enabled?"Disable":"Enable"}</button>
+   <button class="red" onclick="deleteServer(${Number(s.id)})">Delete</button></td></tr>`).join("");
  }catch(e){console.error(e)}
 }
-
 async function toggleServer(id,enabled){
- try{
-  await api("/api/admin/servers/"+id,{
-   method:"PATCH",body:JSON.stringify({enabled})
-  });
-  await loadServers();
- }catch(e){alert(e.message)}
+ try{await api("/api/admin/servers/"+id,{method:"PATCH",body:JSON.stringify({enabled})});await loadServers()}catch(e){alert(e.message)}
 }
-
 async function deleteServer(id){
  if(!confirm("Delete this server?"))return;
- try{
-  await api("/api/admin/servers/"+id,{method:"DELETE"});
-  await loadServers();
- }catch(e){alert(e.message)}
+ try{await api("/api/admin/servers/"+id,{method:"DELETE"});await loadServers()}catch(e){alert(e.message)}
 }
 
+/* Массовый импорт конфигураций */
+const countryNames={
+ AD:"Андорра",AE:"ОАЭ",AL:"Албания",AM:"Армения",AR:"Аргентина",AT:"Австрия",AU:"Австралия",
+ AZ:"Азербайджан",BA:"Босния и Герцеговина",BE:"Бельгия",BG:"Болгария",BR:"Бразилия",BY:"Беларусь",
+ CA:"Канада",CH:"Швейцария",CL:"Чили",CN:"Китай",CO:"Колумбия",CR:"Коста-Рика",CY:"Кипр",
+ CZ:"Чехия",DE:"Германия",DK:"Дания",EE:"Эстония",EG:"Египет",ES:"Испания",FI:"Финляндия",
+ FR:"Франция",GB:"Великобритания",GE:"Грузия",GR:"Греция",HK:"Гонконг",HR:"Хорватия",
+ HU:"Венгрия",ID:"Индонезия",IE:"Ирландия",IL:"Израиль",IN:"Индия",IS:"Исландия",IT:"Италия",
+ JP:"Япония",KG:"Кыргызстан",KR:"Южная Корея",KZ:"Казахстан",LT:"Литва",LU:"Люксембург",
+ LV:"Латвия",MD:"Молдова",MX:"Мексика",MY:"Малайзия",NL:"Нидерланды",NO:"Норвегия",
+ NZ:"Новая Зеландия",PL:"Польша",PT:"Португалия",RO:"Румыния",RS:"Сербия",RU:"Россия",
+ SE:"Швеция",SG:"Сингапур",SI:"Словения",SK:"Словакия",TH:"Таиланд",TR:"Турция",
+ UA:"Украина",US:"США",UZ:"Узбекистан",VN:"Вьетнам",ZA:"ЮАР"
+};
+function countryFlag(code){
+ if(!code||code.length!==2)return "🌐";
+ return String.fromCodePoint(...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0)));
+}
+function protocolOf(line){
+ const m=line.match(/^([a-z0-9+.-]+):\/\//i);
+ if(!m)return "other";
+ const p=m[1].toLowerCase();
+ return ({ss:"shadowsocks",socks:"other",hysteria:"hysteria2",hy2:"hysteria2"}[p]||p);
+}
+function decodeBase64(value){
+ try{
+  let s=value.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  const binary=atob(s);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+ }catch{return ""}
+}
+function getHost(line){
+ try{
+  if(line.toLowerCase().startsWith("vmess://")){
+   const raw=decodeBase64(line.slice(8).split("#")[0].trim());
+   const obj=JSON.parse(raw);return obj.add||obj.host||"";
+  }
+  if(line.toLowerCase().startsWith("ss://")){
+   let raw=line.slice(5).split("#")[0].split("?")[0];
+   if(!raw.includes("@"))raw=decodeBase64(raw);
+   if(raw.includes("@"))return raw.slice(raw.lastIndexOf("@")+1).split(":")[0].replace(/^\[|\]$/g,"");
+   const decoded=decodeBase64(raw);if(decoded.includes("@"))return decoded.slice(decoded.lastIndexOf("@")+1).split(":")[0];
+  }
+  const u=new URL(line.trim());return u.hostname;
+ }catch{return ""}
+}
+async function locateCountry(host){
+ if(!host)throw new Error("Не удалось извлечь адрес сервера");
+ const response=await fetch("https://ipapi.co/"+encodeURIComponent(host)+"/json/");
+ if(!response.ok)throw new Error("Геолокация недоступна");
+ const data=await response.json();
+ if(data.error||!data.country_code)throw new Error("Страна не определена");
+ const code=String(data.country_code).toUpperCase();
+ return {code,name:countryNames[code]||data.country_name||code};
+}
+function parseLines(){
+ return document.getElementById("bulkConfigs").value.split(/\r?\n/)
+  .map(x=>x.trim()).filter(Boolean);
+}
+async function previewBulk(){
+ const msg=document.getElementById("bulkMessage"),preview=document.getElementById("bulkPreview");
+ const lines=parseLines();bulkPrepared=[];document.getElementById("bulkAddButton").disabled=true;
+ if(!lines.length){msg.textContent="Сначала вставь конфигурации.";preview.classList.add("hidden");return}
+ msg.textContent="Определяю страны…";preview.classList.remove("hidden");
+ preview.innerHTML='<div class="preview-head">Проверка конфигураций <span id="previewCount">0/'+lines.length+'</span></div><div class="preview-list" id="previewRows"></div>';
+ const rows=document.getElementById("previewRows");
+ for(let i=0;i<lines.length;i++){
+  const config=lines[i],protocol=protocolOf(config),host=getHost(config);
+  let country={code:"",name:"Неизвестная страна"},error="";
+  try{country=await locateCountry(host)}catch(e){error=e.message}
+  const name=countryFlag(country.code)+" "+country.name+" I Блакс впн 🔒";
+  bulkPrepared.push({config,protocol,name,host,ok:!!country.code});
+  const row=document.createElement("div");row.className="preview-row";
+  const left=document.createElement("div");
+  const title=document.createElement("b");title.textContent=name;left.appendChild(title);
+  const detail=document.createElement("small");detail.textContent=protocol.toUpperCase()+" · "+(host||"Адрес не распознан")+(error?" · "+error:"");left.appendChild(detail);
+  const state=document.createElement("span");state.className=country.code?"good":"bad";state.textContent=country.code?"Готово":"Без геолокации";
+  row.append(left,state);rows.appendChild(row);
+  document.getElementById("previewCount").textContent=(i+1)+"/"+lines.length;
+ }
+ const found=bulkPrepared.filter(x=>x.ok).length;
+ msg.textContent="Готово: "+lines.length+" конфигураций. Страна определена: "+found+". Не определена: "+(lines.length-found)+".";
+ document.getElementById("bulkAddButton").disabled=false;
+}
+async function addBulk(){
+ if(!bulkPrepared.length){document.getElementById("bulkMessage").textContent="Сначала нажми «Определить страны и показать».";return}
+ const button=document.getElementById("bulkAddButton"),msg=document.getElementById("bulkMessage"),bar=document.getElementById("bulkProgress");
+ if(!confirm("Добавить "+bulkPrepared.length+" конфигураций в базу?"))return;
+ button.disabled=true;let added=0,failed=0;const errors=[];
+ for(let i=0;i<bulkPrepared.length;i++){
+  const item=bulkPrepared[i];
+  try{
+   await api("/api/admin/servers",{method:"POST",body:JSON.stringify({
+    name:item.name,protocol:item.protocol,config:item.config
+   })});added++;
+  }catch(e){failed++;errors.push("Строка "+(i+1)+": "+e.message)}
+  bar.style.width=((i+1)/bulkPrepared.length*100)+"%";
+  msg.textContent="Добавлено "+added+" из "+bulkPrepared.length+" · ошибок "+failed;
+ }
+ msg.textContent="Импорт завершён. Добавлено: "+added+". Ошибок: "+failed+(errors.length?"\n"+errors.slice(0,8).join("\n"):"");
+ button.disabled=false;await loadServers();
+}
+function clearBulk(){
+ document.getElementById("bulkConfigs").value="";document.getElementById("bulkPreview").classList.add("hidden");
+ document.getElementById("bulkMessage").textContent="";document.getElementById("bulkProgress").style.width="0%";
+ document.getElementById("bulkAddButton").disabled=true;bulkPrepared=[];
+}
 function escapeHtml(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 </script>
 </body>
