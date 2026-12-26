@@ -1,162 +1,471 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a10">
-<title>BLACKS VPN — Admin</title>
-<style>
-:root{color-scheme:dark;--bg:#080a10;--panel:#101622;--panel2:#141e2d;--line:#253247;--muted:#8795aa;--text:#edf3ff;--blue:#5aa7ff;--blue2:#2678ff;--green:#57dfa5;--red:#ff7788;--amber:#f2bd67;--radius:17px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#18345a 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#2678ff,#329eff);color:white;font-weight:650;transition:.18s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#1b293d;border-color:#34455e;color:#dce8fb}.danger{background:#3b202a;border-color:#65313e;color:#ff9ba7}.success{background:#15372e;border-color:#245a49;color:#8ce9bd}.small{padding:7px 10px;font-size:12px}.wrap{max-width:1380px;margin:auto;padding:0 24px}
-header{border-bottom:1px solid #263449;background:#090e18d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:850;letter-spacing:-.6px}.logo{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#347fff,#7a5cff);box-shadow:0 6px 25px #397fff55;font-size:17px}.brand span{color:var(--blue)}.right{display:flex;align-items:center;gap:10px}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #57dfa51c}.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0 0}.tab{background:none;color:var(--muted);border:0;border-radius:9px 9px 0 0;padding:12px 15px;white-space:nowrap}.tab.active{color:#8fc4ff;background:#17263a;box-shadow:inset 0 -2px var(--blue)}
-main{padding:28px 0 70px}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:1.6px;font-weight:750}.pagehead h1{font-size:29px;letter-spacing:-1px;margin:4px 0}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat,.card{background:linear-gradient(145deg,#141e2d,#101621);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 36px #0002}.stat{padding:18px}.stat small{color:var(--muted);display:block}.stat strong{font-size:27px;display:block;margin-top:8px;letter-spacing:-1px}.card{padding:20px;margin-bottom:16px}.card h2{font-size:16px;margin:0 0 16px;letter-spacing:-.25px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.cardhead h2{margin:0}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.field label{display:block;color:#aab8cc;font-size:12px;margin-bottom:7px}.field input,.field select,.field textarea,input,select,textarea{width:100%;background:#0b121d;border:1px solid #2a3a50;border-radius:10px;padding:11px 12px;color:var(--text);outline:none;min-width:0}.field textarea,textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5aa7ff20}.hint{font-size:11px;color:var(--muted);margin-top:6px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.toolbar input,.toolbar select{max-width:260px}.tablewrap{overflow:auto;border:1px solid #253247;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #233044;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#91a1b8;background:#111b29;white-space:nowrap}td{font-size:12px;color:#dce6f6}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff05}.pill{display:inline-flex;border-radius:30px;padding:4px 9px;font-size:11px;background:#253349;color:#cbd9ed}.pill.active{background:#153c30;color:#77e6b2}.pill.expired,.pill.revoked,.pill.blocked{background:#40232b;color:#ff98a6}.pill.limited{background:#40331f;color:#ffd18a}.actions{display:flex;gap:6px;flex-wrap:wrap}.muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:30px}.msg{margin-top:12px;padding:11px 13px;border-radius:10px;background:#172a3d;color:#a9d2ff;font-size:12px;display:none;white-space:pre-wrap;overflow-wrap:anywhere}.msg.error{background:#3b202a;color:#ff9ba7}.msg.ok{background:#15372e;color:#8ce9bd}.hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.check{display:flex;align-items:center;gap:9px;color:#bdc9da;font-size:13px}.check input{width:auto}.code{font:11px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#9fcaff}.login{max-width:450px;margin:8vh auto;background:linear-gradient(145deg,#17263b,#101621);border:1px solid #31445f;border-radius:22px;padding:28px;box-shadow:0 25px 90px #0008}.login .logo{margin:0 auto 17px;width:52px;height:52px;font-size:23px}.login h1{text-align:center;margin:0;font-size:25px}.login p{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 23px}.login button{width:100%;margin-top:12px}.login .field{margin-top:12px}.login .field input{min-height:47px}.notice{font-size:11px;color:#718198;margin-top:12px;text-align:center}.device-list{display:grid;gap:8px}.device{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#0b121d;border:1px solid #29394e;border-radius:10px}.modalback{position:fixed;inset:0;background:#02050bd9;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(650px,100%);max-height:85vh;overflow:auto;background:#121c2b;border:1px solid #344760;border-radius:18px;padding:20px;box-shadow:0 30px 100px #000a}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{margin:0}.serverconfig{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.wrap{padding:0 16px}}
-@media(max-width:560px){.wrap{padding:0 12px}.bar{min-height:62px}.brand{font-size:15px}.status{display:none}.tabs{gap:0}.tab{padding:10px 11px;font-size:12px}.pagehead h1{font-size:24px}.pagehead{align-items:flex-start;flex-direction:column}.grid{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.formgrid{grid-template-columns:1fr 1fr}.card{padding:15px}.toolbar input,.toolbar select{max-width:none;flex:1 1 100%}}
-</style>
-</head>
-<body>
-<div id="loginView" class="wrap">
- <section class="login">
-  <div class="logo">B</div><h1>BLACKS VPN</h1><p>Панель управления подписками и серверами</p>
-  <div class="field"><label for="secret">ADMIN_SECRET</label><input id="secret" type="password" autocomplete="current-password" placeholder="Введи административный ключ"></div>
-  <button id="loginBtn">Войти в панель</button><div id="loginMsg" class="msg"></div>
-  <div class="notice">Ключ используется только для запросов к API и хранится в текущей вкладке.</div>
- </section>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0b0f"><title>BLACKS VPN — Admin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script><script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script></head><body style="margin:0;background:#0a0b0f"><div id="root"></div><script type="text/babel" data-presets="typescript,react">
+const theme={"--background":"#0a0b0f","--foreground":"#f6f6fb","--top":"#0e0f14","--card":"#13151c","--card-foreground":"#f6f6fb","--muted":"#292c37","--muted-foreground":"#a6aaba","--primary":"#b7a6ff","--primary-foreground":"#151125","--secondary":"#1c1e28","--secondary-foreground":"#d8dbe6","--accent":"#26223e","--accent-foreground":"#d5cbff","--border":"#272934","--chart-1":"#ae96ff","--chart-2":"#55dbb0","--chart-3":"#72b3ff","--chart-4":"#f6c373","--chart-5":"#ff8697","--btn":"#b4a0ff","--stroke":"#343743","--well":"#0e1016","--row":"#181a22","--placeholder":"#858a9f","--armor":"#282142","--shade":"#00000015","--shadow":"#00000055","--glint":"#ffffff14","--font-sans":"Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif","--radius":"12px"};
+const day={...theme,"--background":"#f5f6fa","--foreground":"#151623","--top":"#ffffff","--card":"#ffffff","--card-foreground":"#151623","--muted":"#e9eaf1","--muted-foreground":"#5f6476","--primary":"#6747c6","--primary-foreground":"#ffffff","--secondary":"#f8f9fc","--secondary-foreground":"#34384a","--accent":"#f0ebff","--accent-foreground":"#483694","--border":"#dee1ec","--chart-1":"#795ace","--chart-2":"#08785f","--chart-3":"#226bc4","--chart-4":"#87530c","--chart-5":"#b12547","--btn":"#6843d1","--stroke":"#d2d6e1","--well":"#fafbfe","--row":"#f6f7fb","--placeholder":"#717589","--armor":"#f9f7ff","--shade":"#24233a06","--shadow":"#27264514","--glint":"#ffffff26"};
+function FrameRoot({theme,children}){return <div style={theme}>{children}</div>}
+
+const titles={subscriptions:"Подписки",servers:"VPN-серверы",configs:"Конфигурации",bot:"Бот и промокоды"};
+type Tab=keyof typeof titles;
+const stylesheet=String.raw`*{box-sizing:border-box}
+.vpn{background:var(--background);color:var(--foreground);color-scheme:dark;margin:0;min-height:100vh;min-height:100svh;font:14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased;text-align:left;--pad:clamp(18px,2vw,26px);--pill:color-mix(in srgb,currentColor 11%,transparent);font-variant-numeric:tabular-nums}
+.vpn.light{color-scheme:light}
+.vpn :is(h1,h2,p,small,button,table,input,textarea,select){margin:0;font-family:inherit;letter-spacing:normal}
+.vpn :is(button,input,textarea,select){line-height:1.35;min-width:0;transition:background-color .16s,border-color .16s,box-shadow .16s,color .16s}
+.vpn :is(h1,h2,strong,.brand){color:var(--foreground)}
+.vpn h1{font-size:clamp(25px,2.6vw,32px);line-height:1.2;font-weight:680;letter-spacing:-.04em}
+.vpn h2{display:flex;align-items:center;gap:10px;font-weight:630;font-size:18px;line-height:1.35;letter-spacing:-.025em;margin-bottom:19px}
+.vpn h2 .ico{color:var(--primary);width:20px;height:20px}
+.vpn .ico{display:inline-block;vertical-align:middle;flex:none;width:18px;height:18px}
+.vpn :is(.hidden,[hidden]),.vpn.light .i-sun,.vpn:not(.light) .i-moon,.vpn #secret[type=password]+button .i-hide,.vpn #secret[type=text]+button .i-eye{display:none!important}
+.vpn .wide{width:min(1180px,92%);margin-inline:auto}
+.vpn header{background:var(--top);border-bottom:1px solid var(--border)}
+.vpn .bar,.vpn .brand,.vpn .status,.vpn .tools,.vpn .tabs,.vpn .pagehead,.vpn .filters,.vpn .ledgerhead,.vpn .config-card-head,.vpn .check-row{display:flex;align-items:center;gap:12px}
+.vpn .bar,.vpn .pagehead,.vpn .ledgerhead,.vpn .config-card-head{justify-content:space-between}
+.vpn .bar{min-height:72px;gap:18px}
+.vpn .brand{gap:5px;font-size:18px;font-weight:820;letter-spacing:-.055em;line-height:1;white-space:nowrap}
+.vpn .brand svg{width:32px;height:32px;color:var(--primary);margin-right:4px}
+.vpn .brand span{color:var(--primary);font-weight:630;letter-spacing:-.045em}
+.vpn .tools{gap:19px}
+.vpn .status{font-size:12px;font-weight:560;gap:9px;color:var(--muted-foreground);white-space:nowrap}
+.vpn .status:before,.vpn :is(.status-active,.status-limited,.status-revoked,.status-expired,.status-other):before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}
+.vpn .status:before{box-shadow:0 0 0 4px var(--pill)}
+.vpn .status.online{color:var(--chart-2)}
+.vpn:has(#dashboard.hidden) .tabs{display:none}
+.vpn .tabs{align-self:stretch;gap:clamp(14px,2.25vw,34px)}
+.vpn .tabs button{border:0;border-radius:0;background:none;color:var(--muted-foreground);font-size:14px;font-weight:530;min-height:50px;height:100%;position:relative;padding:0;gap:8px;white-space:nowrap;box-shadow:none}
+.vpn .tabs button:hover{color:var(--foreground);background:none}
+.vpn .tabs button.active{color:var(--primary)}
+.vpn .tabs button.active:after{content:'';position:absolute;bottom:-1px;background:var(--primary);width:100%;height:2px;border-radius:3px}
+.vpn button{border:1px solid transparent;background:var(--btn);color:var(--primary-foreground);border-radius:10px;min-height:42px;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 16px;cursor:pointer;font-size:14px;font-weight:610;box-shadow:inset 0 1px 0 var(--glint);overflow-wrap:anywhere}
+.vpn button:hover:not(:disabled){background:color-mix(in srgb,var(--btn),var(--primary-foreground) 11%)}
+.vpn button:active:not(:disabled){transform:translateY(1px)}
+.vpn button:disabled{opacity:.46;cursor:not-allowed;box-shadow:none}
+.vpn button.gray,.vpn .chip{background:var(--secondary);border-color:var(--stroke);color:var(--secondary-foreground);font-weight:540}
+.vpn button.gray:hover:not(:disabled),.vpn .chip:hover:not(:disabled){background:var(--muted);border-color:var(--muted-foreground)}
+.vpn button:is(.red,.blue,.green){background:var(--pill);box-shadow:none;border-color:color-mix(in srgb,currentColor 16%,transparent)}
+.vpn button:is(.red,.blue,.green):hover:not(:disabled){background:color-mix(in srgb,currentColor 19%,transparent);border-color:currentColor}
+.vpn .tabs button:hover:not(:disabled){background:none}
+.vpn .square{min-height:36px;width:36px;padding:0;flex:none}
+.vpn .pagehead{margin:32px 0 22px}
+.vpn .pagehead button{font-size:13px;min-height:37px;padding:8px 13px;gap:8px}
+.vpn .pagehead .ico{width:16px;height:16px}
+.vpn :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;min-height:44px;padding:10px 13px;background:var(--well);color:var(--foreground);border:1px solid var(--stroke);border-radius:10px;font-size:14px;font-weight:450;margin:7px 0 16px;box-shadow:none}
+.vpn input::placeholder,.vpn textarea::placeholder{color:var(--placeholder);opacity:1}
+.vpn :is(input,select,textarea):enabled:hover{border-color:var(--placeholder)}
+.vpn :is(input,select,textarea):focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--accent)}
+.vpn :is(button,a,input[type=checkbox]):focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.vpn label{display:block;font-size:13px;font-weight:520;color:var(--secondary-foreground)}
+.vpn .hint{font-size:12px;color:var(--muted-foreground);font-weight:400;float:right;white-space:nowrap}
+.vpn select{cursor:pointer}
+.vpn .chooser,.vpn .field{position:relative;min-width:0}
+.vpn .chooser select{appearance:none;padding-right:32px}
+.vpn .field>.ico,.vpn .chooser>.ico,.vpn #reveal{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted-foreground)}
+.vpn .field>.ico{left:13px;pointer-events:none}
+.vpn .chooser>.ico{right:12px;width:16px;pointer-events:none}
+.vpn .field input:not([type=checkbox]){padding-left:39px}
+.vpn .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vpn .grid>*{min-width:0}
+.vpn .metrics{margin-bottom:20px}
+.vpn .stat,.vpn .block,.vpn .login{border-radius:17px;background:var(--card);border:1px solid var(--border);box-shadow:0 3px 8px var(--shade)}
+.vpn .stat{position:relative;isolation:isolate;overflow:hidden;padding:21px var(--pad);color:var(--chart-1)}
+.vpn .stat:nth-child(2){color:var(--chart-2)}
+.vpn .stat:nth-child(3){color:var(--chart-3)}
+.vpn .stat:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 62% 110% at 96% 96%,color-mix(in srgb,currentColor 15%,transparent),transparent)}
+.vpn .silk{position:absolute;bottom:-3%;right:0;width:57%;height:90%;mask-image:linear-gradient(90deg,transparent,currentColor 75%);z-index:-1;pointer-events:none}
+.vpn .stat small{display:flex;align-items:center;gap:9px;color:var(--muted-foreground);font-size:14px;font-weight:510}
+.vpn .stat small .ico{color:var(--chart-1)}
+.vpn .stat:nth-child(2) small .ico{color:var(--chart-2)}
+.vpn .stat:nth-child(3) small .ico{color:var(--chart-3)}
+.vpn .stat strong{display:block;font-size:34px;font-weight:640;line-height:1.1;letter-spacing:-.035em;margin-top:14px}
+.vpn .panel{padding-bottom:32px}
+.vpn .block{padding:var(--pad);margin-bottom:20px;min-width:0}
+.vpn .create{grid-template-columns:1fr 1fr 1.14fr minmax(188px,.86fr);align-items:end}
+.vpn .create :is(input:not([type=checkbox]),select){margin-bottom:0}
+.vpn .create button{min-height:44px}
+.vpn .ledger{padding:0;overflow:hidden}
+.vpn .ledgerhead{padding:19px var(--pad);gap:16px;flex-wrap:wrap}
+.vpn .ledgerhead h2{margin-bottom:0}
+.vpn .filters{gap:10px}
+.vpn .filters .field{width:222px}
+.vpn .filters :is(input:not([type=checkbox]),select){font-size:13px;min-height:37px;padding-block:8px;margin:0}
+.vpn .filters select{width:157px}
+.vpn .filters .ico{width:16px}
+.vpn .tablewrap,.vpn .preview-list{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--stroke) transparent}
+.vpn table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;color:var(--secondary-foreground)}
+.vpn th,.vpn td{text-align:left;vertical-align:middle;padding:14px 12px;border-bottom:1px solid var(--border)}
+.vpn th{background:var(--row);border-block:1px solid var(--border);color:var(--muted-foreground);font-size:12px;font-weight:550;padding-block:11px;white-space:nowrap}
+.vpn .ledger :is(th,td):first-child{padding-left:var(--pad)}
+.vpn .ledger :is(th,td):last-child{padding-right:var(--pad);text-align:right}
+.vpn tbody tr:last-child>td{border-bottom:none}
+.vpn tbody tr:hover{background:var(--row)}
+.vpn td{overflow-wrap:anywhere;min-width:66px}
+.vpn #subsTable td{white-space:nowrap}
+.vpn #subsTable td:nth-child(7){max-width:175px;white-space:normal}
+.vpn #serversTable td:first-child{min-width:40px}
+.vpn #serversTable td:nth-child(3){min-width:140px}
+.vpn .actions{min-width:172px}
+.vpn :is(.actions,.config-actions) button,.vpn .chip,.vpn .row-toggle{font-size:12px;min-height:32px;padding:6px 10px;border-radius:8px}
+.vpn .actions button{margin:3px}
+.vpn .row-toggle .ico{width:15px;transition:transform .16s}
+.vpn .row-toggle[aria-expanded=true] .ico{transform:rotate(180deg)}
+.vpn .ledger .expanded td.actions{text-align:left;background:var(--row);white-space:normal}
+.vpn .blank{display:grid;justify-items:center;text-align:center;padding:30px 14px 36px;gap:5px;color:var(--muted-foreground);font-size:13px}
+.vpn .blank strong{font-size:15px;font-weight:580}
+.vpn .emptyArt{position:relative;display:grid;place-items:center;width:48px;height:48px;margin:0 0 10px;color:var(--primary);border-radius:16px;background:var(--accent);border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.vpn .emptyArt .ico{height:25px;width:25px;stroke-width:1.45}
+.vpn .emptyArt:before,.vpn .emptyArt:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;left:-14px;top:14px;box-shadow:74px 11px currentColor;opacity:.55}
+.vpn .emptyArt:after{transform:rotate(-19deg);top:33px;left:-10px;opacity:.3}
+.vpn .message{color:var(--primary);background:var(--accent);padding:12px 14px;margin-top:14px;border-radius:9px;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+.vpn .message:empty{display:none}
+.vpn #subsMessage{margin:0 var(--pad) 14px}
+.vpn :is(.bulk-hint,.form-hint,.muted,.empty-state,.config-meta,.config-count,.preview-row small){font-size:13px;color:var(--muted-foreground);line-height:1.55}
+.vpn .bulk-hint{margin:0 0 16px;max-width:88ch}
+.vpn .form-hint{margin:-10px 0 16px;font-size:12px}
+.vpn #manualTrialMessage{margin-top:5px}
+.vpn #bot .block:nth-child(3) .bulk-hint{color:var(--chart-4);background:var(--pill);padding:14px 16px;max-width:none;border-radius:10px}
+.vpn #bot .block:nth-child(3) .grid>div{align-items:start!important}
+.vpn #bot .block:nth-child(3) .grid button{margin-top:26px;min-height:44px}
+.vpn .bulk-buttons,.vpn .chips,.vpn .config-actions,.vpn .config-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.vpn .bulk-buttons button,.vpn .config-toolbar button{font-size:13px}
+.vpn .chips,.vpn .config-toolbar{margin:14px 0}
+.vpn .chip.active{background:var(--accent);color:var(--primary);border-color:var(--primary)}
+.vpn textarea{resize:vertical;min-height:116px}
+.vpn textarea.bulk-area,.vpn .config-content textarea{font:13px/1.65 ui-monospace,Consolas,monospace;min-height:150px;overflow-wrap:anywhere}
+.vpn .preview,.vpn .config-card{margin-top:14px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--well)}
+.vpn .preview-list{max-height:275px}
+.vpn .preview-head,.vpn .preview-row{display:flex;gap:12px;justify-content:space-between;padding:12px 16px;flex-wrap:wrap;overflow-wrap:anywhere}
+.vpn .preview-head{background:var(--secondary)}
+.vpn .preview-row{font-size:13px;border-top:1px solid var(--border)}
+.vpn .preview-row small{display:block;overflow-wrap:anywhere}
+.vpn .config-card{padding:16px}
+.vpn .config-card-head{flex-wrap:wrap;overflow-wrap:anywhere}
+.vpn .config-name{font-weight:610}
+.vpn .config-meta{margin-top:4px}
+.vpn .config-count{margin-left:auto}
+.vpn #configSearch{max-width:320px;margin:0 9px 0 0}
+.vpn .check-row{font-size:13px;gap:9px;cursor:pointer}
+.vpn input[type=checkbox]{width:18px;height:18px;margin:0;padding:0;cursor:pointer;accent-color:var(--btn);vertical-align:middle;flex:none}
+.vpn #freeOn{width:22px;height:22px;margin:14px 0 23px}
+.vpn .empty-state{text-align:center;padding:28px 10px}
+.vpn .traffic-cell{min-width:176px}
+.vpn .traffic-text,.vpn .traffic-unlimited,.vpn .traffic-text.muted{font-size:12px}
+.vpn .traffic-bar,.vpn .progress{height:5px;background:var(--muted);border-radius:12px;overflow:hidden;margin-top:6px}
+.vpn .progress{margin-top:16px}
+.vpn .progress span,.vpn .traffic-bar span{display:block;width:0;height:100%;background:var(--primary);border-radius:inherit;transition:width .2s}
+.vpn .traffic-bar .warning{background:var(--chart-4)}
+.vpn .traffic-bar .danger{background:var(--chart-5)}
+.vpn :is(.status-active,.status-limited,.status-revoked,.status-expired,.status-other){display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:560;border-radius:30px;padding:4px 9px;background:var(--pill)}
+.vpn :is(.good,.traffic-unlimited,.status-active,.green){color:var(--chart-2)}
+.vpn .blue{color:var(--chart-3)}
+.vpn :is(.bad,.red,.status-limited,.status-revoked,.status-expired,#loginMessage){color:var(--chart-5)}
+.vpn .status-other{color:var(--chart-4)}
+.vpn a{color:var(--primary);word-break:break-all;text-decoration:underline}
+.vpn main:has(#login:not(.hidden)){display:grid;place-items:center;min-height:calc(100svh - 73px);padding:34px 0 8vh}
+.vpn:has(#login:not(.hidden)){background:radial-gradient(ellipse at 50% 35%,var(--accent),transparent 65%),var(--background)}
+.vpn .login{width:min(100%,438px);overflow:hidden;border-radius:23px;box-shadow:0 28px 95px var(--shadow);min-width:0}
+.vpn .art{position:relative;height:140px;isolation:isolate;display:grid;place-items:center;color:var(--primary);background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,currentColor 23%,transparent),transparent 68%);mask-image:linear-gradient(currentColor 80%,transparent)}
+.vpn .art .silk{height:100%;width:63%;bottom:-2%;opacity:.8;transform:scale(-1,1);mask-image:linear-gradient(90deg,transparent,currentColor 45%)}
+.vpn .art .silk:first-child{left:0;right:auto;transform:scale(1,1);mask-image:linear-gradient(270deg,transparent,currentColor 45%)}
+.vpn .shield{width:72px;color:var(--primary);filter:drop-shadow(0 4px 16px var(--shadow))}
+.vpn .entry{padding:4px clamp(22px,5vw,36px) 35px}
+.vpn .entry h1{text-align:center;font-size:27px}
+.vpn .entry p{font-size:14px;color:var(--muted-foreground);text-align:center;margin:10px auto 26px;max-width:290px}
+.vpn #connectBtn{width:100%;min-height:46px;gap:10px}
+.vpn #secret{padding-right:48px;min-height:47px}
+.vpn #reveal{right:6px;background:none;border:none;box-shadow:none}
+.vpn #reveal:hover{color:var(--foreground)}
+@media(max-width:1020px){
+.vpn .wide{width:94%}.vpn .bar{gap:10px}.vpn .tabs{gap:17px}.vpn .tabs button{font-size:13px;gap:6px}.vpn .tools{gap:12px}.vpn .grid{gap:12px}.vpn .create{grid-template-columns:1fr 1fr 1.2fr 170px}.vpn .hint{font-size:12px}.vpn .stat small{font-size:13px}
+}
+@media(max-width:890px){
+.vpn .bar{flex-wrap:wrap;gap:0;min-height:63px}.vpn .tools{height:63px}.vpn .tabs{order:3;width:100%;justify-content:space-between;gap:6px}.vpn .tabs button{padding:0 5px;min-height:47px}.vpn .pagehead{margin:24px 0 18px}.vpn .create{grid-template-columns:1fr 1fr}.vpn .ledgerhead{gap:12px}.vpn .filters .field{width:185px}.vpn .stat{padding:17px}.vpn .stat strong{font-size:30px}.vpn .silk{width:48%;height:75%}.vpn .metrics,.vpn .block{margin-bottom:14px}.vpn main:has(#login:not(.hidden)){min-height:calc(100svh - 64px)}
+}
+@media(max-width:760px){
+.vpn .grid:not(.metrics,.create){grid-template-columns:1fr;gap:0}.vpn #bot .block:nth-child(3) .grid button{margin-top:0}.vpn .stat small{gap:6px;font-size:12px}.vpn .stat{padding:14px}.vpn .stat small .ico{width:16px}.vpn .filters{flex:1}.vpn .filters .field{min-width:160px;flex:1}.vpn .ledgerhead{padding-block:16px}.vpn #configSearch{max-width:none;margin:0}.vpn .check-row{min-height:38px}
+.vpn .ledger :is(table,tbody){display:block}.vpn .ledger thead{display:none}.vpn .ledger tr:not(.expanded){display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--border);padding:var(--pad)}.vpn .ledger #subsTable tr td{display:block;text-align:left;padding:0;max-width:none;border:0;min-width:0;white-space:normal}.vpn .ledger #subsTable td[data-label]:before{content:attr(data-label);color:var(--muted-foreground);display:block;font-size:12px;margin-bottom:3px}.vpn .ledger #subsTable tr td:nth-child(2){text-align:right}.vpn .ledger #subsTable tr td:nth-child(6){grid-column:1/-1;grid-row:4}.vpn .ledger #subsTable tr td:nth-child(8){grid-column:1/-1}.vpn .row-toggle{width:100%;min-height:39px}.vpn .ledger .expanded{display:block}.vpn .ledger #subsTable .expanded td.actions{padding:13px}.vpn .traffic-cell{min-width:0}.vpn .ledger #subsTable .actions button{min-height:38px}.vpn .ledger #subsTable tr td:first-child:not(.actions){font-weight:650;font-size:16px}
+}
+@media(max-width:600px){
+.vpn{--pad:16px}.vpn .wide{width:calc(100% - 28px)}.vpn .brand{font-size:15px;gap:3px}.vpn .brand svg{width:27px;margin-right:2px}.vpn .tools{gap:10px}.vpn .status{font-size:12px;gap:6px}.vpn .tabs button{flex:1 1 auto;flex-direction:column;gap:4px;font-size:12px;min-height:60px;padding:5px 0 9px}.vpn .tabs button .ico{width:19px;height:19px}.vpn .tabs{gap:4px}.vpn .metrics{gap:7px}.vpn .stat{border-radius:13px;padding:12px 10px}.vpn .stat small{align-items:start;flex-direction:column;min-height:57px;line-height:1.25}.vpn .stat strong{font-size:24px;margin-top:4px}.vpn .silk{height:42%;width:55%;opacity:.75}.vpn .stat small .ico{width:18px}.vpn .pagehead{margin:19px 0 16px}.vpn .pagehead button{font-size:12px}.vpn .filters{gap:7px;flex:1 1 100%}.vpn .filters .field{width:auto;min-width:0}.vpn .filters .chooser{max-width:44%}.vpn .filters select{width:100%}.vpn .filters :is(input:not([type=checkbox]),select){min-height:41px;font-size:13px}.vpn .filters .field input:not([type=checkbox]){padding-left:31px;padding-right:4px}.vpn .filters .field .ico{left:9px}.vpn h2{font-size:17px;margin-bottom:16px}.vpn .create{grid-template-columns:1fr 1fr;gap:14px 10px}.vpn .create>*:nth-child(n+3){grid-column:1/-1}.vpn .block{border-radius:15px}.vpn .create label{font-size:12px}.vpn :is(.bulk-buttons,.config-toolbar)>button{flex:1 1 145px;padding-inline:10px}.vpn :is(input:not([type=checkbox]),select,textarea){font-size:16px}.vpn .config-count{margin-left:0}.vpn .entry h1{font-size:24px}.vpn .art{height:124px}.vpn .entry{padding-bottom:26px}.vpn .ledgerhead{gap:14px}
+}
+@media(max-width:374px){.vpn .brand{font-size:14px}.vpn .tools{gap:7px}.vpn .tools .square{width:31px;min-height:32px}.vpn .brand svg{width:23px}.vpn .tabs button{white-space:normal}.vpn .stat{padding-inline:8px}.vpn .stat small{min-height:70px;overflow-wrap:anywhere}.vpn .create{grid-template-columns:1fr}.vpn .filters{flex-wrap:wrap}.vpn .filters .chooser,.vpn .filters .field{flex:1 1 100%;max-width:none}.vpn .tools .status:before{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.vpn *{transition:none!important;animation:none!important}}
+.vpn .appearance,.vpn .headActions,.vpn .modehead,.vpn .saveLine,.vpn .switcher,.vpn .microline,.vpn .counter,.vpn .directoryTools{display:flex;align-items:center;gap:10px;min-width:0}
+.vpn .appearance{gap:6px}.vpn #motionSwitch .ico{width:16px;height:16px;stroke-width:2.3}
+.vpn:not(.paused) .i-play,.vpn.paused .i-pause{display:none}
+.vpn #quickServer{background:var(--accent);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 25%,transparent)}
+.vpn #quickServer:hover{background:color-mix(in srgb,var(--primary) 12%,var(--accent))}
+.vpn .modehead,.vpn .saveLine,.vpn .microline{justify-content:space-between}
+.vpn .modehead{flex-wrap:wrap;margin-bottom:21px}.vpn .modehead h2{margin:0}
+.vpn .switcher{position:relative;background:var(--well);border-radius:12px;border:1px solid var(--border);padding:4px;gap:0;isolation:isolate}
+.vpn .switcher:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);z-index:-1;background:var(--accent);border-radius:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 23%,transparent);transition:transform .32s cubic-bezier(.18,.75,.22,1)}
+.vpn .switcher:has(#manyMode[aria-pressed=true]):before{transform:translateX(100%)}
+.vpn .switcher button,.vpn .switcher button:hover:not(:disabled){background:none;width:145px;min-height:34px;border:none;box-shadow:none;font-weight:550;font-size:13px;padding:7px;color:var(--muted-foreground);gap:7px}
+.vpn .switcher button[aria-pressed=true],.vpn .switcher button:hover:not(:disabled){color:var(--primary)}
+.vpn .switcher .ico,.vpn .counter .ico{width:16px;height:16px}
+.vpn .lineFields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.vpn .protoField{position:relative}.vpn .protoField .detect{position:absolute;right:0;top:0;gap:6px;color:var(--primary);min-height:0;font-size:12px}
+.vpn .detect input{width:15px;height:15px}.vpn #config{min-height:102px;resize:vertical;font:13px/1.6 ui-monospace,Consolas,monospace}
+.vpn .counter{font-size:13px;color:var(--muted-foreground);gap:7px}.vpn .counter .ico{color:var(--primary)}
+.vpn .counter:empty{display:none}.vpn .microline{margin:-6px 0 18px;flex-wrap:wrap}
+.vpn .saveLine .headActions{flex:none}.vpn .saveLine button{font-size:13px}
+.vpn #serverMessage.success{color:var(--chart-2);background:var(--pill)}
+.vpn #serverDirectory{scroll-margin-top:18px;outline:none}
+.vpn .directoryTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,.45fr) auto;margin-bottom:14px}
+.vpn .directoryTools :is(input:not([type=checkbox]),select){margin:0}.vpn .directoryTools button{min-height:44px}
+.vpn #filterInfo{margin-bottom:10px;color:var(--primary)}
+.vpn .helpInfo{margin-bottom:14px;color:var(--muted-foreground);font-size:13px}.vpn .helpInfo summary{cursor:pointer;display:list-item;width:fit-content}.vpn .helpInfo summary:hover{color:var(--primary)}.vpn .helpInfo .bulk-hint{margin:8px 0 0}
+.vpn .filters:has(#resetSub:not([hidden])){flex-wrap:wrap}.vpn #resetSub .ico{height:15px}
+@keyframes vpn-fade{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes vpn-in{from{opacity:0;scale:.985;translate:0 8px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes vpn-underline{from{scale:.2 1;opacity:0}to{scale:1;opacity:1}}
+@keyframes vpn-water{0%{translate:0 2%;scale:1 1}45%{translate:-3% -4%;scale:1.09 .91}100%{translate:1% 1%;scale:1.04 1.1}}
+@keyframes vpn-float{from{translate:0 -3px;rotate:-1.5deg}to{translate:0 4px;rotate:1.5deg}}
+@keyframes vpn-beat{0%,100%{box-shadow:0 0 0 3px var(--pill)}50%{box-shadow:0 0 0 7px color-mix(in srgb,currentColor 3%,transparent)}}
+@keyframes vpn-icon{from{opacity:.35;scale:.7;rotate:-22deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes vpn-run{from{background-position:0 0}to{background-position:240px 0}}
+@keyframes vpn-bar{from{scale:0 1}to{scale:1 1}}
+@keyframes vpn-shine{from{transform:translateX(-170%) skewX(-19deg)}to{transform:translateX(340%) skewX(-19deg)}}
+@media(prefers-reduced-motion:no-preference){
+.vpn:not(.paused) :is(.login,.block,.stat,.config-card){animation:vpn-in .39s cubic-bezier(.2,.73,.2,1) backwards}
+.vpn:not(.paused) .stat:nth-child(2){animation-delay:55ms}.vpn:not(.paused) .stat:nth-child(3){animation-delay:110ms}.vpn:not(.paused) .block:nth-child(2){animation-delay:65ms}.vpn:not(.paused) .block:nth-child(n+3){animation-delay:110ms}
+.vpn:not(.paused) :is(.method,.blank,.config-content,.message:not(:empty),.expanded .actions,.preview-row,.notice,.helpInfo[open] .bulk-hint){animation:vpn-fade .28s ease-out backwards}
+.vpn:not(.paused) .tabs button.active:after{animation:vpn-underline .29s ease-out}
+.vpn:not(.paused) :is(.tabs .active .ico,.appearance .ico,h2 .ico,.chip.active){animation:vpn-icon .32s ease-out}
+.vpn:not(.paused) .silk{animation:vpn-water 6.8s ease-in-out infinite alternate;transform-origin:100% 65%}
+.vpn:not(.paused) .stat:nth-child(2) .silk{animation-delay:-3s;animation-duration:8s}.vpn:not(.paused) .stat:nth-child(3) .silk{animation-delay:-5s;animation-duration:7.4s}
+.vpn:not(.paused) .art .silk:first-child{animation-delay:-4s;transform-origin:left center}
+.vpn:not(.paused) :is(.shield,.emptyArt){animation:vpn-float 3.3s ease-in-out infinite alternate}
+.vpn:not(.paused) .online:before{animation:vpn-beat 2.9s ease-in-out infinite}
+.vpn:not(.paused) .traffic-bar span{animation:vpn-bar .5s ease-out;transform-origin:left center}
+.vpn:not(.paused) .progress span{background:linear-gradient(90deg,var(--primary),var(--chart-3),var(--primary)) 0 0/240px 100%;animation:vpn-run 2s linear infinite}
+.vpn,.vpn :is(.block,.stat,.login,header,.config-card,.message,.ledgerhead,th,td){transition:background-color .23s,color .19s,border-color .2s,box-shadow .22s,transform .23s}
+.vpn button,.vpn button .ico,.vpn .field>.ico,.vpn .chooser>.ico,.vpn .stat small .ico{transition:transform .23s,rotate .25s,scale .22s,box-shadow .2s,background-color .18s,border-color .18s,color .18s}
+.vpn:not(.paused) :is(#saveOne,#connectBtn,.create button){position:relative;overflow:hidden;isolation:isolate}
+.vpn:not(.paused) :is(#saveOne,#connectBtn,.create button):after{content:'';width:43%;height:130%;position:absolute;top:-12%;left:0;pointer-events:none;transform:translateX(-170%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--foreground) 26%,transparent),transparent)}
+.vpn:not(.paused) :is(#saveOne,#connectBtn,.create button):hover:after{animation:vpn-shine .76s ease-out}
+.vpn:not(.paused) .field:focus-within>.ico,.vpn:not(.paused) .chooser:focus-within>.ico{color:var(--primary);scale:1.12}
+.vpn:not(.paused) button:active:not(:disabled){scale:.97}
+@media(hover:hover){
+.vpn:not(.paused) .stat:hover,.vpn:not(.paused) .config-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,currentColor 31%,var(--border));box-shadow:0 7px 15px var(--shade)}
+.vpn:not(.paused) .stat:hover small .ico{scale:1.15;rotate:-6deg}
+.vpn:not(.paused) button:hover:not(:disabled) .i-plus{rotate:90deg}.vpn:not(.paused) button:hover .i-sun{rotate:40deg}.vpn:not(.paused) button:hover .i-arrow{transform:translateX(4px)}
+.vpn:not(.paused) .tabs button:hover .ico,.vpn:not(.paused) .switcher button:hover .ico{transform:translateY(-2px)}
+.vpn:not(.paused) :is(.headActions,.bulk-buttons,.config-actions,.actions,.create) button:hover:not(:disabled){transform:translateY(-1px)}
+}}
+.vpn.paused,.vpn.paused *,.vpn.paused *:before,.vpn.paused *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.vpn #motionSwitch{display:none}.vpn,.vpn *:before,.vpn *:after{transition:none!important;animation:none!important}}
+@media(max-width:1050px){.vpn .bar{gap:10px}.vpn .tabs{gap:14px}.vpn .tools{gap:12px}.vpn .tabs button{font-size:13px}}
+@media(max-width:950px){.vpn .bar{flex-wrap:wrap;gap:0;min-height:63px}.vpn .tools{height:63px}.vpn .tabs{order:3;width:100%;justify-content:space-between;gap:6px}.vpn .tabs button{min-height:47px}}
+@media(max-width:730px){.vpn .saveLine{flex-wrap:wrap;gap:14px}.vpn .saveLine .headActions{margin-left:auto}.vpn .lineFields{grid-template-columns:1fr 1fr;gap:12px}.vpn .modehead{margin-bottom:18px}.vpn .saveLine .counter{font-size:12px}.vpn .headActions{gap:7px}.vpn .directoryTools{grid-template-columns:1fr auto}.vpn .directoryTools .field{grid-column:1/-1}}
+@media(max-width:600px){.vpn .tabs button{min-height:60px}.vpn .pagehead{flex-wrap:wrap;gap:10px}.vpn .pagehead button{padding:7px 10px}.vpn .modehead{gap:14px}.vpn .switcher{width:100%}.vpn .switcher button{width:50%;font-size:12px;min-height:37px;gap:5px}.vpn .lineFields{grid-template-columns:1fr;gap:0}.vpn #config{min-height:106px}.vpn .saveLine .headActions{width:100%}.vpn .saveLine button{flex:1 1 auto;padding-inline:9px;min-height:44px}.vpn .saveLine #saveOne{flex-grow:2}.vpn .microline .counter{font-size:12px}.vpn .tools{gap:8px}.vpn .appearance{gap:5px}.vpn .appearance .square{min-height:33px;width:33px}.vpn .pagehead:has(#refreshAll:not([hidden])) #refreshAll{font-size:0;gap:0}.vpn .pagehead #refreshAll .ico{width:17px;height:17px}.vpn #subSearch{min-width:0}.vpn .filters:has(#resetSub:not([hidden])) .field{flex:1 1 100%}.vpn .filters:has(#resetSub:not([hidden])) .chooser{flex:1;max-width:none}}
+@media(max-width:430px){.vpn .tools .status{font-size:0;gap:0}.vpn .tools .status:before{margin-right:6px}.vpn .pagehead:has(#refreshAll:not([hidden])){gap:8px}.vpn .pagehead h1{font-size:23px}.vpn #quickServer{padding-inline:9px;gap:5px}.vpn .saveLine button{padding-inline:7px}}
+@media(max-width:359px){.vpn .pagehead:has(#refreshAll:not([hidden])) .headActions{width:100%}.vpn #quickServer{flex:1}.vpn .switcher button{font-size:12px;padding:4px}.vpn .switcher .ico{display:none}.vpn .saveLine .headActions{flex-wrap:wrap}.vpn .saveLine #saveOne{flex-basis:100%;order:-1}}
+
+.vpn .demoButton{padding:5px 11px;min-height:33px;font-size:12px}
+.vpn .notice{position:fixed;z-index:10;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;box-shadow:0 5px 32px var(--shadow);border:1px solid var(--stroke);border-radius:14px;padding:16px 20px;background:var(--card);color:var(--foreground);text-align:center}
+@media(max-width:1100px){.vpn .bar{flex-wrap:wrap;gap:0;min-height:63px}.vpn .tools{height:63px}.vpn .tabs{order:3;width:100%;justify-content:space-between;gap:6px}.vpn .tabs button{padding:0 5px;min-height:47px}}
+@media(max-width:600px){.vpn .tabs button{padding:5px 0 9px;min-height:60px}.vpn .status:not(.online){display:none}.vpn .tools{gap:9px}.vpn .demoButton{padding-inline:8px}}
+@media(max-width:510px){.vpn .status{display:none}.vpn .demoButton{padding:4px 6px}.vpn .tools{gap:6px}}
+@media(max-width:360px){.vpn .appearance .square{width:29px;min-height:31px}}`;
+function App(){
+const [section,setSection]=useState<Tab>("servers");
+const [login,setLogin]=useState(true);
+const [light,setLight]=useState(false);
+const [bulk,setBulk]=useState("");
+const [multi,setMulti]=useState(false);
+const [paused,setPaused]=useState(false);
+const [name,setName]=useState("");
+const [config,setConfig]=useState("");
+const [auto,setAuto]=useState(true);
+const [protocol,setProtocol]=useState("mixed");
+const [serverQ,setServerQ]=useState("");
+const [serverMode,setServerMode]=useState("all");
+const [subQ,setSubQ]=useState("");
+const [subMode,setSubMode]=useState("all");
+const filtering=!!subQ||subMode!=="all";
+const lines=bulk.split(String.fromCharCode(10)).map(row=>row.trim()).filter(Boolean);
+const repeats=lines.length-new Set(lines).size;
+const protocols:Record<string,string>={vless:"vless",vmess:"vmess",trojan:"trojan",ss:"shadowsocks",shadowsocks:"shadowsocks",hysteria2:"hysteria2",hy2:"hysteria2"};
+const prefix=config.trim().toLowerCase().split("://")[0];
+const detected=config.trim().toLowerCase().startsWith(prefix+"://")&&Object.prototype.hasOwnProperty.call(protocols,prefix)?protocols[prefix]:"";
+const [notice,setNotice]=useState(0);
+useEffect(()=>{if(!notice)return;const id=setTimeout(()=>setNotice(0),3000);return ()=>clearTimeout(id)},[notice]);
+function choose(next:Tab){setSection(next);setNotice(0);}
+function info(){setNotice(v=>v+1)}
+return <FrameRoot theme={light?day:theme}><style>{stylesheet}</style><div lang="ru" className={(light?"vpn light":"vpn")+(paused?" paused":"")}><header ><div className="wide bar"><div className="brand"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 36 36"><path d="M10 3h15c9 0 11 10 3 15 6 4 2 15-7 15H1l9-16h9l-5 9h7c3 0 4-4 1-4h-4l4-7c4 0 5-5 1-5H6Z"/><path d="M5 12h15l-2 3H3Z" opacity=".5"/></svg>BLACKS<span >VPN</span></div>
+<nav aria-label="Разделы" className="tabs"><button className={section==="subscriptions"?"active":""} onClick={()=>choose("subscriptions")}><svg aria-hidden="true" className="ico i-subs" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M2 9h20 M6 15h4"/></svg><span >Подписки</span></button>
+<button className={section==="servers"?"active":""} onClick={()=>choose("servers")}><svg aria-hidden="true" className="ico i-servers" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 3h16q1.5 0 1.5 1.5v5Q21.5 11 20 11H4q-1.5 0-1.5-1.5v-5Q2.5 3 4 3Zm0 10h16q1.5 0 1.5 1.5v5Q21.5 21 20 21H4q-1.5 0-1.5-1.5v-5Q2.5 13 4 13ZM6 7h.1M6 17h.1M15 7h3m-3 10h3"/></svg><span >Серверы</span></button>
+<button className={section==="configs"?"active":""} onClick={()=>choose("configs")}><svg aria-hidden="true" className="ico i-configs" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M11 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span >Конфиги</span></button>
+<button className={section==="bot"?"active":""} onClick={()=>choose("bot")}><svg aria-hidden="true" className="ico i-bot" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M21 3 3 10q-2 1 0 2l5 2 9-7-7 8 7 5q1.6 1 2-1L22 4q.3-1.6-1-1Z"/></svg><span >Бот и промокоды</span></button>
+</nav><div className="tools"><button className="gray demoButton" onClick={()=>setLogin(!login)}>{login?"Панель":"Вход"}</button><div id="status" role="status" className={login?"status":"status online"}>{login?"Ожидание входа":"API"}</div>
+<div className="appearance"><button className="square gray" id="motionSwitch" onClick={()=>setPaused(!paused)} aria-pressed={paused} title={paused?"Включить анимации":"Остановить анимации"} aria-label={paused?"Включить анимации":"Остановить анимации"}><svg aria-hidden="true" className="ico i-pause" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" className="ico i-play" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z"/></svg></button>
+<button aria-label="Сменить тему" className="square gray" id="themeSwitch" title="Сменить тему" onClick={()=>setLight(!light)}><svg aria-hidden="true" className="ico i-sun" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg aria-hidden="true" className="ico i-moon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></svg></button>
 </div>
-<div id="app" class="hidden">
-<header><div class="wrap">
- <div class="bar"><div class="brand"><div class="logo">B</div><div>BLACKS<span>VPN</span> <small class="muted">/ ADMIN</small></div></div>
- <div class="right"><span class="status"><i class="dot"></i><span id="apiStatus">Проверка API</span></span><button class="secondary small" id="refreshBtn">Обновить</button><button class="danger small" id="logoutBtn">Выйти</button></div></div>
- <nav class="tabs">
-  <button class="tab active" data-tab="subscriptions">Подписки</button><button class="tab" data-tab="servers">VPN-серверы</button><button class="tab" data-tab="configs">Конфигурации</button><button class="tab" data-tab="bot">Бот и промокоды</button>
- </nav>
-</div></header>
-<main class="wrap">
-<section id="subscriptions" class="panel">
- <div class="pagehead"><div><div class="eyebrow">Overview</div><h1>Подписки</h1><div class="sub">Создание, продление и управление доступом пользователей.</div></div></div>
- <div class="grid"><div class="stat"><small>Всего подписок</small><strong id="sTotal">—</strong></div><div class="stat"><small>Активных</small><strong id="sActive">—</strong></div><div class="stat"><small>Отключённых</small><strong id="sOff">—</strong></div><div class="stat"><small>VPN-серверов включено</small><strong id="sServers">—</strong></div></div>
- <div class="card"><h2>Создать подписку</h2><div class="formgrid">
-  <div class="field"><label>Срок действия</label><select id="newPlan"><option value="1">1 день</option><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option><option value="lifetime">Бессрочно</option></select></div>
-  <div class="field"><label>Максимум устройств</label><input id="newDevices" type="number" min="1" max="10" value="1"></div>
-  <div class="field"><label>Трафик, ГБ (0 = безлимит)</label><input id="newTraffic" type="number" min="0" value="0"></div>
-  <button id="createSub">Создать подписку</button>
- </div><div id="createMsg" class="msg"></div></div>
- <div class="card"><div class="cardhead"><h2>Все подписки</h2><button class="secondary small" id="loadSubs">Обновить список</button></div>
-  <div class="toolbar"><input id="subSearch" placeholder="Поиск по ID или Telegram"><select id="subFilter"><option value="all">Все статусы</option><option value="active">Активна</option><option value="expired">Истекла</option><option value="blocked">Заблокирована</option><option value="limited">Лимит исчерпан</option><option value="revoked">Отозвана</option></select></div>
-  <div class="tablewrap"><table><thead><tr><th>ID / Telegram</th><th>Статус</th><th>Срок</th><th>Устройства</th><th>Трафик</th><th>Действия</th></tr></thead><tbody id="subsTable"></tbody></table><div id="subsEmpty" class="empty hidden">Подписок не найдено.</div></div><div id="subsMsg" class="msg"></div>
- </div>
+</div>
+</div>
+</header>
+<main className="wide"><section className={login?"login":"login hidden"} id="login"><div aria-hidden="true" className="art"><svg aria-hidden="true" className="silk" fill="none" preserveAspectRatio="none" stroke="currentColor" strokeWidth=".85" viewBox="0 0 220 110"><path d="M-8 92.0 C57 106.0 64 -12.0 123 51.0 S197 92.0 238 -13.0" opacity="0.81"/><path d="M-8 91.0 C57 104.4 64 -8.0 123 52.0 S197 88.9 238 -11.4" opacity="0.78"/><path d="M-8 90.1 C57 102.8 64 -3.9 123 52.9 S197 85.8 238 -9.8" opacity="0.75"/><path d="M-8 89.1 C57 101.3 64 0.1 123 53.9 S197 82.6 238 -8.3" opacity="0.72"/><path d="M-8 88.1 C57 99.7 64 4.1 123 54.9 S197 79.5 238 -6.7" opacity="0.69"/><path d="M-8 87.2 C57 98.1 64 8.2 123 55.8 S197 76.4 238 -5.1" opacity="0.66"/><path d="M-8 86.2 C57 96.5 64 12.2 123 56.8 S197 73.3 238 -3.5" opacity="0.64"/><path d="M-8 85.2 C57 95.0 64 16.2 123 57.8 S197 70.2 238 -2.0" opacity="0.61"/><path d="M-8 84.2 C57 93.4 64 20.2 123 58.8 S197 67.0 238 -0.4" opacity="0.58"/><path d="M-8 83.3 C57 91.8 64 24.3 123 59.7 S197 63.9 238 1.2" opacity="0.56"/><path d="M-8 82.3 C57 90.2 64 28.3 123 60.7 S197 60.8 238 2.8" opacity="0.53"/><path d="M-8 81.3 C57 88.7 64 32.3 123 61.7 S197 57.7 238 4.3" opacity="0.5"/><path d="M-8 80.4 C57 87.1 64 36.4 123 62.6 S197 54.5 238 5.9" opacity="0.48"/><path d="M-8 79.4 C57 85.5 64 40.4 123 63.6 S197 51.4 238 7.5" opacity="0.46"/><path d="M-8 78.4 C57 83.9 64 44.4 123 64.6 S197 48.3 238 9.1" opacity="0.43"/><path d="M-8 77.5 C57 82.4 64 48.5 123 65.5 S197 45.2 238 10.6" opacity="0.41"/><path d="M-8 76.5 C57 80.8 64 52.5 123 66.5 S197 42.1 238 12.2" opacity="0.39"/><path d="M-8 75.5 C57 79.2 64 56.5 123 67.5 S197 38.9 238 13.8" opacity="0.37"/><path d="M-8 74.5 C57 77.6 64 60.5 123 68.5 S197 35.8 238 15.4" opacity="0.35"/><path d="M-8 73.6 C57 76.1 64 64.6 123 69.4 S197 32.7 238 16.9" opacity="0.33"/><path d="M-8 72.6 C57 74.5 64 68.6 123 70.4 S197 29.6 238 18.5" opacity="0.31"/><path d="M-8 71.6 C57 72.9 64 72.6 123 71.4 S197 26.5 238 20.1" opacity="0.29"/><path d="M-8 70.7 C57 71.3 64 76.7 123 72.3 S197 23.3 238 21.7" opacity="0.27"/><path d="M-8 69.7 C57 69.8 64 80.7 123 73.3 S197 20.2 238 23.2" opacity="0.25"/><path d="M-8 68.7 C57 68.2 64 84.7 123 74.3 S197 17.1 238 24.8" opacity="0.24"/><path d="M-8 67.8 C57 66.6 64 88.8 123 75.2 S197 14.0 238 26.4" opacity="0.22"/><path d="M-8 66.8 C57 65.0 64 92.8 123 76.2 S197 10.8 238 28.0" opacity="0.21"/><path d="M-8 65.8 C57 63.5 64 96.8 123 77.2 S197 7.7 238 29.5" opacity="0.19"/><path d="M-8 64.8 C57 61.9 64 100.8 123 78.2 S197 4.6 238 31.1" opacity="0.18"/><path d="M-8 63.9 C57 60.3 64 104.9 123 79.1 S197 1.5 238 32.7" opacity="0.17"/><path d="M-8 62.9 C57 58.7 64 108.9 123 80.1 S197 -1.6 238 34.3" opacity="0.16"/><path d="M-8 61.9 C57 57.2 64 112.9 123 81.1 S197 -4.8 238 35.8" opacity="0.15"/><path d="M-8 61.0 C57 55.6 64 117.0 123 82.0 S197 -7.9 238 37.4" opacity="0.14"/><path d="M-8 60.0 C57 54.0 64 121.0 123 83.0 S197 -11.0 238 39.0" opacity="0.14"/></svg><svg aria-hidden="true" className="silk" fill="none" preserveAspectRatio="none" stroke="currentColor" strokeWidth=".85" viewBox="0 0 220 110"><path d="M-8 117.0 C45 57.0 68 111.0 126 62.0 S173 -18.0 243 37.0" opacity="0.81"/><path d="M-8 115.7 C45 59.5 68 107.4 126 61.5 S173 -14.1 243 37.6" opacity="0.78"/><path d="M-8 114.4 C45 62.0 68 103.7 126 60.9 S173 -10.1 243 38.2" opacity="0.75"/><path d="M-8 113.1 C45 64.5 68 100.1 126 60.4 S173 -6.2 243 38.7" opacity="0.72"/><path d="M-8 111.8 C45 66.9 68 96.5 126 59.8 S173 -2.2 243 39.3" opacity="0.69"/><path d="M-8 110.5 C45 69.4 68 92.8 126 59.3 S173 1.7 243 39.9" opacity="0.66"/><path d="M-8 109.2 C45 71.9 68 89.2 126 58.7 S173 5.6 243 40.5" opacity="0.64"/><path d="M-8 107.9 C45 74.4 68 85.5 126 58.2 S173 9.6 243 41.0" opacity="0.61"/><path d="M-8 106.6 C45 76.9 68 81.9 126 57.6 S173 13.5 243 41.6" opacity="0.58"/><path d="M-8 105.3 C45 79.4 68 78.3 126 57.1 S173 17.5 243 42.2" opacity="0.56"/><path d="M-8 104.0 C45 81.8 68 74.6 126 56.5 S173 21.4 243 42.8" opacity="0.53"/><path d="M-8 102.7 C45 84.3 68 71.0 126 56.0 S173 25.3 243 43.3" opacity="0.5"/><path d="M-8 101.4 C45 86.8 68 67.4 126 55.5 S173 29.3 243 43.9" opacity="0.48"/><path d="M-8 100.1 C45 89.3 68 63.7 126 54.9 S173 33.2 243 44.5" opacity="0.46"/><path d="M-8 98.8 C45 91.8 68 60.1 126 54.4 S173 37.2 243 45.1" opacity="0.43"/><path d="M-8 97.5 C45 94.3 68 56.5 126 53.8 S173 41.1 243 45.6" opacity="0.41"/><path d="M-8 96.2 C45 96.8 68 52.8 126 53.3 S173 45.0 243 46.2" opacity="0.39"/><path d="M-8 94.8 C45 99.2 68 49.2 126 52.7 S173 49.0 243 46.8" opacity="0.37"/><path d="M-8 93.5 C45 101.7 68 45.5 126 52.2 S173 52.9 243 47.4" opacity="0.35"/><path d="M-8 92.2 C45 104.2 68 41.9 126 51.6 S173 56.8 243 47.9" opacity="0.33"/><path d="M-8 90.9 C45 106.7 68 38.3 126 51.1 S173 60.8 243 48.5" opacity="0.31"/><path d="M-8 89.6 C45 109.2 68 34.6 126 50.5 S173 64.7 243 49.1" opacity="0.29"/><path d="M-8 88.3 C45 111.7 68 31.0 126 50.0 S173 68.7 243 49.7" opacity="0.27"/><path d="M-8 87.0 C45 114.2 68 27.4 126 49.5 S173 72.6 243 50.2" opacity="0.25"/><path d="M-8 85.7 C45 116.6 68 23.7 126 48.9 S173 76.5 243 50.8" opacity="0.24"/><path d="M-8 84.4 C45 119.1 68 20.1 126 48.4 S173 80.5 243 51.4" opacity="0.22"/><path d="M-8 83.1 C45 121.6 68 16.5 126 47.8 S173 84.4 243 52.0" opacity="0.21"/><path d="M-8 81.8 C45 124.1 68 12.8 126 47.3 S173 88.4 243 52.5" opacity="0.19"/><path d="M-8 80.5 C45 126.6 68 9.2 126 46.7 S173 92.3 243 53.1" opacity="0.18"/><path d="M-8 79.2 C45 129.1 68 5.5 126 46.2 S173 96.2 243 53.7" opacity="0.17"/><path d="M-8 77.9 C45 131.5 68 1.9 126 45.6 S173 100.2 243 54.3" opacity="0.16"/><path d="M-8 76.6 C45 134.0 68 -1.7 126 45.1 S173 104.1 243 54.8" opacity="0.15"/><path d="M-8 75.3 C45 136.5 68 -5.4 126 44.5 S173 108.1 243 55.4" opacity="0.14"/><path d="M-8 74.0 C45 139.0 68 -9.0 126 44.0 S173 112.0 243 56.0" opacity="0.14"/></svg><svg className="shield" fill="none" viewBox="0 0 80 88"><path d="M40 3 73 16v23Q72 66 40 84 8 66 7 39V16Z" fill="var(--armor)" stroke="currentColor" strokeWidth="2"/><path d="M40 10 67 21v18Q66 61 40 76 14 61 13 39V21Z" opacity=".36" stroke="currentColor"/><path d="M40 4 8 17v22q1 26 32 44Z" fill="currentColor" opacity=".12"/><path d="M37 45a7 7 0 1 1 6 0l2 10H35Z" fill="currentColor"/></svg></div>
+<div className="entry"><h1 >Вход в панель</h1><p >Введите ключ администратора для доступа к BLACKS VPN.</p><label htmlFor="secret">Ключ администратора</label><div className="field"><svg aria-hidden="true" className="ico i-lock" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><input autoCapitalize="off" autoComplete="current-password" id="secret" placeholder="Введите ADMIN_SECRET" spellCheck={false} type="password"/><button aria-label="Показать ключ" className="square" id="reveal" title="Показать ключ"><svg aria-hidden="true" className="ico i-eye" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><svg aria-hidden="true" className="ico i-hide" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.4Q17 3 22 12l-2.5 3.5M5.5 7 2 12q6 10 14 6.5M10 10a3 3 0 0 0 4 4"/></svg></button>
+</div>
+<div id="loginMessage" className="message" role="status"></div><button id="connectBtn" onClick={()=>{}}>Подключиться<svg aria-hidden="true" className="ico i-arrow" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
 </section>
-<section id="servers" class="panel hidden">
- <div class="pagehead"><div><div class="eyebrow">Infrastructure</div><h1>VPN-серверы</h1><div class="sub">Добавление серверов, включение и отключение, массовое управление.</div></div></div>
- <div class="card"><h2>Добавить сервер</h2><div class="formgrid"><div class="field"><label>Название</label><input id="serverName" placeholder="Например, Германия 01"></div><div class="field"><label>Протокол</label><select id="serverProto"><option value="vless">VLESS</option><option value="vmess">VMess</option><option value="trojan">Trojan</option><option value="shadowsocks">Shadowsocks</option><option value="hysteria2">Hysteria2</option><option value="mixed">Смешанный</option><option value="other">Другой</option></select></div><div class="field"><label>Конфигурация</label><input id="serverConfig" placeholder="vless://..."></div><button id="addServer">Добавить сервер</button></div><div id="serverMsg" class="msg"></div></div>
- <div class="card"><div class="cardhead"><h2>Список серверов</h2><button class="secondary small" id="loadServers">Обновить</button></div><div class="toolbar"><input id="serverSearch" placeholder="Поиск по названию, ID или протоколу"><select id="serverFilter"><option value="all">Все серверы</option><option value="1">Включённые</option><option value="0">Выключенные</option></select></div>
- <div class="toolbar"><button class="secondary small" id="bulkEnable">Включить выбранные</button><button class="secondary small" id="bulkDisable">Выключить выбранные</button><button class="danger small" id="bulkDelete">Удалить выбранные</button><span class="muted" id="serverSelected">Выбрано: 0</span></div>
- <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="pickAll"></th><th>ID</th><th>Название</th><th>Протокол</th><th>Статус</th><th>Конфигурация</th><th>Действия</th></tr></thead><tbody id="serversTable"></tbody></table><div id="serversEmpty" class="empty hidden">Серверов пока нет.</div></div><div id="serversMsg" class="msg"></div></div>
+<div className={login?"hidden":""} id="dashboard"><div className="pagehead"><h1 id="pageTitle">{titles[section]}</h1><div className="headActions"><button aria-label="Обновить" className="gray" id="refreshAll" title="Обновить" hidden={section!=="subscriptions"} onClick={info}><svg aria-hidden="true" className="ico i-refresh" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M20.5 10A8.5 8.5 0 0 0 5 7l-2 3m0 0V4m0 6h6M3.5 14A8.5 8.5 0 0 0 19 17l2-3m0 0v6m0-6h-6"/></svg>Обновить</button>
+<button id="quickServer" hidden={section==="servers"} onClick={()=>{choose("servers");setMulti(false);requestAnimationFrame(()=>document.getElementById("serverName")?.focus())}}><svg aria-hidden="true" className="ico i-plus" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Добавить сервер</button>
+<button className="gray" id="jumpList" hidden={section!=="servers"} onClick={()=>{document.getElementById("serverSearch")?.focus({preventScroll:true});document.getElementById("serverDirectory")?.scrollIntoView({behavior:paused||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}}><svg aria-hidden="true" className="ico i-list" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>К списку</button>
+</div>
+</div>
+<div className="grid metrics"><div className="stat"><svg aria-hidden="true" className="silk" fill="none" preserveAspectRatio="none" stroke="currentColor" strokeWidth=".85" viewBox="0 0 220 110"><path d="M-8 92.0 C57 106.0 64 -12.0 123 51.0 S197 92.0 238 -13.0" opacity="0.81"/><path d="M-8 91.0 C57 104.4 64 -8.0 123 52.0 S197 88.9 238 -11.4" opacity="0.78"/><path d="M-8 90.1 C57 102.8 64 -3.9 123 52.9 S197 85.8 238 -9.8" opacity="0.75"/><path d="M-8 89.1 C57 101.3 64 0.1 123 53.9 S197 82.6 238 -8.3" opacity="0.72"/><path d="M-8 88.1 C57 99.7 64 4.1 123 54.9 S197 79.5 238 -6.7" opacity="0.69"/><path d="M-8 87.2 C57 98.1 64 8.2 123 55.8 S197 76.4 238 -5.1" opacity="0.66"/><path d="M-8 86.2 C57 96.5 64 12.2 123 56.8 S197 73.3 238 -3.5" opacity="0.64"/><path d="M-8 85.2 C57 95.0 64 16.2 123 57.8 S197 70.2 238 -2.0" opacity="0.61"/><path d="M-8 84.2 C57 93.4 64 20.2 123 58.8 S197 67.0 238 -0.4" opacity="0.58"/><path d="M-8 83.3 C57 91.8 64 24.3 123 59.7 S197 63.9 238 1.2" opacity="0.56"/><path d="M-8 82.3 C57 90.2 64 28.3 123 60.7 S197 60.8 238 2.8" opacity="0.53"/><path d="M-8 81.3 C57 88.7 64 32.3 123 61.7 S197 57.7 238 4.3" opacity="0.5"/><path d="M-8 80.4 C57 87.1 64 36.4 123 62.6 S197 54.5 238 5.9" opacity="0.48"/><path d="M-8 79.4 C57 85.5 64 40.4 123 63.6 S197 51.4 238 7.5" opacity="0.46"/><path d="M-8 78.4 C57 83.9 64 44.4 123 64.6 S197 48.3 238 9.1" opacity="0.43"/><path d="M-8 77.5 C57 82.4 64 48.5 123 65.5 S197 45.2 238 10.6" opacity="0.41"/><path d="M-8 76.5 C57 80.8 64 52.5 123 66.5 S197 42.1 238 12.2" opacity="0.39"/><path d="M-8 75.5 C57 79.2 64 56.5 123 67.5 S197 38.9 238 13.8" opacity="0.37"/><path d="M-8 74.5 C57 77.6 64 60.5 123 68.5 S197 35.8 238 15.4" opacity="0.35"/><path d="M-8 73.6 C57 76.1 64 64.6 123 69.4 S197 32.7 238 16.9" opacity="0.33"/><path d="M-8 72.6 C57 74.5 64 68.6 123 70.4 S197 29.6 238 18.5" opacity="0.31"/><path d="M-8 71.6 C57 72.9 64 72.6 123 71.4 S197 26.5 238 20.1" opacity="0.29"/><path d="M-8 70.7 C57 71.3 64 76.7 123 72.3 S197 23.3 238 21.7" opacity="0.27"/><path d="M-8 69.7 C57 69.8 64 80.7 123 73.3 S197 20.2 238 23.2" opacity="0.25"/><path d="M-8 68.7 C57 68.2 64 84.7 123 74.3 S197 17.1 238 24.8" opacity="0.24"/><path d="M-8 67.8 C57 66.6 64 88.8 123 75.2 S197 14.0 238 26.4" opacity="0.22"/><path d="M-8 66.8 C57 65.0 64 92.8 123 76.2 S197 10.8 238 28.0" opacity="0.21"/><path d="M-8 65.8 C57 63.5 64 96.8 123 77.2 S197 7.7 238 29.5" opacity="0.19"/><path d="M-8 64.8 C57 61.9 64 100.8 123 78.2 S197 4.6 238 31.1" opacity="0.18"/><path d="M-8 63.9 C57 60.3 64 104.9 123 79.1 S197 1.5 238 32.7" opacity="0.17"/><path d="M-8 62.9 C57 58.7 64 108.9 123 80.1 S197 -1.6 238 34.3" opacity="0.16"/><path d="M-8 61.9 C57 57.2 64 112.9 123 81.1 S197 -4.8 238 35.8" opacity="0.15"/><path d="M-8 61.0 C57 55.6 64 117.0 123 82.0 S197 -7.9 238 37.4" opacity="0.14"/><path d="M-8 60.0 C57 54.0 64 121.0 123 83.0 S197 -11.0 238 39.0" opacity="0.14"/></svg><small ><svg aria-hidden="true" className="ico i-subs" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M2 9h20 M6 15h4"/></svg>Всего подписок</small><strong id="total">0</strong></div>
+<div className="stat"><svg aria-hidden="true" className="silk" fill="none" preserveAspectRatio="none" stroke="currentColor" strokeWidth=".85" viewBox="0 0 220 110"><path d="M-8 62.0 C55 100.0 83 96.0 120 47.0 S181 9.0 240 72.0" opacity="0.81"/><path d="M-8 63.0 C55 98.0 83 97.1 120 47.9 S181 12.3 240 70.4" opacity="0.78"/><path d="M-8 64.1 C55 96.0 83 98.2 120 48.8 S181 15.7 240 68.8" opacity="0.75"/><path d="M-8 65.1 C55 94.0 83 99.4 120 49.7 S181 19.0 240 67.2" opacity="0.72"/><path d="M-8 66.1 C55 92.0 83 100.5 120 50.6 S181 22.3 240 65.6" opacity="0.69"/><path d="M-8 67.2 C55 90.0 83 101.6 120 51.5 S181 25.7 240 64.0" opacity="0.66"/><path d="M-8 68.2 C55 88.0 83 102.7 120 52.5 S181 29.0 240 62.4" opacity="0.64"/><path d="M-8 69.2 C55 86.0 83 103.8 120 53.4 S181 32.3 240 60.8" opacity="0.61"/><path d="M-8 70.2 C55 84.0 83 105.0 120 54.3 S181 35.7 240 59.2" opacity="0.58"/><path d="M-8 71.3 C55 82.0 83 106.1 120 55.2 S181 39.0 240 57.5" opacity="0.56"/><path d="M-8 72.3 C55 80.0 83 107.2 120 56.1 S181 42.3 240 55.9" opacity="0.53"/><path d="M-8 73.3 C55 78.0 83 108.3 120 57.0 S181 45.7 240 54.3" opacity="0.5"/><path d="M-8 74.4 C55 76.0 83 109.5 120 57.9 S181 49.0 240 52.7" opacity="0.48"/><path d="M-8 75.4 C55 74.0 83 110.6 120 58.8 S181 52.3 240 51.1" opacity="0.46"/><path d="M-8 76.4 C55 72.0 83 111.7 120 59.7 S181 55.7 240 49.5" opacity="0.43"/><path d="M-8 77.5 C55 70.0 83 112.8 120 60.6 S181 59.0 240 47.9" opacity="0.41"/><path d="M-8 78.5 C55 68.0 83 113.9 120 61.5 S181 62.3 240 46.3" opacity="0.39"/><path d="M-8 79.5 C55 66.0 83 115.1 120 62.5 S181 65.7 240 44.7" opacity="0.37"/><path d="M-8 80.5 C55 64.0 83 116.2 120 63.4 S181 69.0 240 43.1" opacity="0.35"/><path d="M-8 81.6 C55 62.0 83 117.3 120 64.3 S181 72.3 240 41.5" opacity="0.33"/><path d="M-8 82.6 C55 60.0 83 118.4 120 65.2 S181 75.7 240 39.9" opacity="0.31"/><path d="M-8 83.6 C55 58.0 83 119.5 120 66.1 S181 79.0 240 38.3" opacity="0.29"/><path d="M-8 84.7 C55 56.0 83 120.7 120 67.0 S181 82.3 240 36.7" opacity="0.27"/><path d="M-8 85.7 C55 54.0 83 121.8 120 67.9 S181 85.7 240 35.1" opacity="0.25"/><path d="M-8 86.7 C55 52.0 83 122.9 120 68.8 S181 89.0 240 33.5" opacity="0.24"/><path d="M-8 87.8 C55 50.0 83 124.0 120 69.7 S181 92.3 240 31.8" opacity="0.22"/><path d="M-8 88.8 C55 48.0 83 125.2 120 70.6 S181 95.7 240 30.2" opacity="0.21"/><path d="M-8 89.8 C55 46.0 83 126.3 120 71.5 S181 99.0 240 28.6" opacity="0.19"/><path d="M-8 90.8 C55 44.0 83 127.4 120 72.5 S181 102.3 240 27.0" opacity="0.18"/><path d="M-8 91.9 C55 42.0 83 128.5 120 73.4 S181 105.7 240 25.4" opacity="0.17"/><path d="M-8 92.9 C55 40.0 83 129.6 120 74.3 S181 109.0 240 23.8" opacity="0.16"/><path d="M-8 93.9 C55 38.0 83 130.8 120 75.2 S181 112.3 240 22.2" opacity="0.15"/><path d="M-8 95.0 C55 36.0 83 131.9 120 76.1 S181 115.7 240 20.6" opacity="0.14"/><path d="M-8 96.0 C55 34.0 83 133.0 120 77.0 S181 119.0 240 19.0" opacity="0.14"/></svg><small ><svg aria-hidden="true" className="ico i-check" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8.5 11.5l2.5 2.4 4.7-5"/></svg>Активные</small><strong id="active">0</strong></div>
+<div className="stat"><svg aria-hidden="true" className="silk" fill="none" preserveAspectRatio="none" stroke="currentColor" strokeWidth=".85" viewBox="0 0 220 110"><path d="M-8 117.0 C45 57.0 68 111.0 126 62.0 S173 -18.0 243 37.0" opacity="0.81"/><path d="M-8 115.7 C45 59.5 68 107.4 126 61.5 S173 -14.1 243 37.6" opacity="0.78"/><path d="M-8 114.4 C45 62.0 68 103.7 126 60.9 S173 -10.1 243 38.2" opacity="0.75"/><path d="M-8 113.1 C45 64.5 68 100.1 126 60.4 S173 -6.2 243 38.7" opacity="0.72"/><path d="M-8 111.8 C45 66.9 68 96.5 126 59.8 S173 -2.2 243 39.3" opacity="0.69"/><path d="M-8 110.5 C45 69.4 68 92.8 126 59.3 S173 1.7 243 39.9" opacity="0.66"/><path d="M-8 109.2 C45 71.9 68 89.2 126 58.7 S173 5.6 243 40.5" opacity="0.64"/><path d="M-8 107.9 C45 74.4 68 85.5 126 58.2 S173 9.6 243 41.0" opacity="0.61"/><path d="M-8 106.6 C45 76.9 68 81.9 126 57.6 S173 13.5 243 41.6" opacity="0.58"/><path d="M-8 105.3 C45 79.4 68 78.3 126 57.1 S173 17.5 243 42.2" opacity="0.56"/><path d="M-8 104.0 C45 81.8 68 74.6 126 56.5 S173 21.4 243 42.8" opacity="0.53"/><path d="M-8 102.7 C45 84.3 68 71.0 126 56.0 S173 25.3 243 43.3" opacity="0.5"/><path d="M-8 101.4 C45 86.8 68 67.4 126 55.5 S173 29.3 243 43.9" opacity="0.48"/><path d="M-8 100.1 C45 89.3 68 63.7 126 54.9 S173 33.2 243 44.5" opacity="0.46"/><path d="M-8 98.8 C45 91.8 68 60.1 126 54.4 S173 37.2 243 45.1" opacity="0.43"/><path d="M-8 97.5 C45 94.3 68 56.5 126 53.8 S173 41.1 243 45.6" opacity="0.41"/><path d="M-8 96.2 C45 96.8 68 52.8 126 53.3 S173 45.0 243 46.2" opacity="0.39"/><path d="M-8 94.8 C45 99.2 68 49.2 126 52.7 S173 49.0 243 46.8" opacity="0.37"/><path d="M-8 93.5 C45 101.7 68 45.5 126 52.2 S173 52.9 243 47.4" opacity="0.35"/><path d="M-8 92.2 C45 104.2 68 41.9 126 51.6 S173 56.8 243 47.9" opacity="0.33"/><path d="M-8 90.9 C45 106.7 68 38.3 126 51.1 S173 60.8 243 48.5" opacity="0.31"/><path d="M-8 89.6 C45 109.2 68 34.6 126 50.5 S173 64.7 243 49.1" opacity="0.29"/><path d="M-8 88.3 C45 111.7 68 31.0 126 50.0 S173 68.7 243 49.7" opacity="0.27"/><path d="M-8 87.0 C45 114.2 68 27.4 126 49.5 S173 72.6 243 50.2" opacity="0.25"/><path d="M-8 85.7 C45 116.6 68 23.7 126 48.9 S173 76.5 243 50.8" opacity="0.24"/><path d="M-8 84.4 C45 119.1 68 20.1 126 48.4 S173 80.5 243 51.4" opacity="0.22"/><path d="M-8 83.1 C45 121.6 68 16.5 126 47.8 S173 84.4 243 52.0" opacity="0.21"/><path d="M-8 81.8 C45 124.1 68 12.8 126 47.3 S173 88.4 243 52.5" opacity="0.19"/><path d="M-8 80.5 C45 126.6 68 9.2 126 46.7 S173 92.3 243 53.1" opacity="0.18"/><path d="M-8 79.2 C45 129.1 68 5.5 126 46.2 S173 96.2 243 53.7" opacity="0.17"/><path d="M-8 77.9 C45 131.5 68 1.9 126 45.6 S173 100.2 243 54.3" opacity="0.16"/><path d="M-8 76.6 C45 134.0 68 -1.7 126 45.1 S173 104.1 243 54.8" opacity="0.15"/><path d="M-8 75.3 C45 136.5 68 -5.4 126 44.5 S173 108.1 243 55.4" opacity="0.14"/><path d="M-8 74.0 C45 139.0 68 -9.0 126 44.0 S173 112.0 243 56.0" opacity="0.14"/></svg><small ><svg aria-hidden="true" className="ico i-servers" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 3h16q1.5 0 1.5 1.5v5Q21.5 11 20 11H4q-1.5 0-1.5-1.5v-5Q2.5 3 4 3Zm0 10h16q1.5 0 1.5 1.5v5Q21.5 21 20 21H4q-1.5 0-1.5-1.5v-5Q2.5 13 4 13ZM6 7h.1M6 17h.1M15 7h3m-3 10h3"/></svg>Включено серверов</small><strong id="serversCount">0</strong></div>
+</div>
+<section className={section==="subscriptions"?"panel":"panel hidden"} id="subscriptions"><div className="block"><h2 ><svg aria-hidden="true" className="ico i-key" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M15 14a6 6 0 1 0-5-5l-8 8v5h5v-3h3v-3l2.5-2.5L15 14ZM16.5 7.5h.1"/></svg>Новая подписка</h2><div className="grid create"><div ><label htmlFor="plan">Срок действия</label><div className="chooser"><select id="plan" defaultValue="30"><option value="1">1 день</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="lifetime">Бессрочно</option></select><svg aria-hidden="true" className="ico i-down" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+</div>
+<div ><label htmlFor="devices">Макс. устройств</label><input id="devices" max="10" min="1" type="number" defaultValue="1"/></div>
+<div ><label htmlFor="trafficLimit">Трафик, ГБ<span className="hint">0 = безлимит</span></label><input id="trafficLimit" min="0" step="1" type="number" defaultValue="100"/></div>
+<button onClick={info}><svg aria-hidden="true" className="ico i-plus" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Создать ключ</button>
+</div>
+<div className="message" id="createMessage" role="status"/>
+</div>
+<div className="block ledger"><div className="ledgerhead"><h2 ><svg aria-hidden="true" className="ico i-list" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Все подписки</h2><div className="filters"><div className="field"><svg aria-hidden="true" className="ico i-search" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 1 1 13.6 0ZM15.5 15.5l5 5"/></svg><input aria-keyshortcuts="/" aria-label="Поиск по ID или Telegram" id="subSearch" placeholder="ID или Telegram" title="Нажмите / для поиска, Esc для очистки" type="search" value={subQ} onChange={e=>setSubQ(e.target.value)}/></div>
+<div className="chooser"><select aria-label="Статус подписки" id="subFilter" value={subMode} onChange={e=>setSubMode(e.target.value)}><option value="all">Все статусы</option><option value="active">Активна</option><option value="limited">Лимит исчерпан</option><option value="blocked">Заблокирована</option><option value="expired">Истекла</option><option value="other">Другие</option></select><svg aria-hidden="true" className="ico i-down" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+<button aria-label="Сбросить фильтры" className="gray square" id="resetSub" title="Сбросить фильтры" hidden={!filtering} onClick={()=>{setSubQ("");setSubMode("all")}}><svg aria-hidden="true" className="ico i-close" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div>
+</div>
+<div className="message" id="subsMessage" role="status"/>
+<div className="tablewrap"><table ><thead ><tr ><th >ID</th><th >Статус</th><th >Действует до</th><th >Создана</th><th >Устройства</th><th >Трафик</th><th >Telegram</th><th >Действия</th></tr></thead><tbody id="subsTable"/></table></div>
+<div className="blank" id="noSubs" role="status"><div className="emptyArt"><svg aria-hidden="true" className="ico i-box" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5-9 5L3 9Zm0 0v8l9 5 9-5V9m-9 5v8M7.5 6.5l9 5"/></svg></div>
+<strong >{filtering?"Нет данных для поиска":"Подписок пока нет"}</strong><span >{filtering?"В демо нет загруженных подписок.":"Создайте первый ключ в форме выше."}</span></div>
+</div>
 </section>
-<section id="configs" class="panel hidden">
- <div class="pagehead"><div><div class="eyebrow">Configuration library</div><h1>Конфигурации</h1><div class="sub">Просмотр и копирование сохранённых VPN-конфигураций.</div></div></div>
- <div class="card"><div class="cardhead"><h2>Библиотека конфигураций</h2><button class="secondary small" id="loadConfigs">Обновить</button></div><div class="toolbar"><input id="configSearch" placeholder="Поиск сервера"><label class="check"><input type="checkbox" id="showDisabled" checked>Показывать отключённые</label><button id="copyAll">Скопировать все</button><button class="secondary" id="copyEnabled">Скопировать включённые</button></div><div id="configList"></div><div id="configMsg" class="msg"></div></div>
+<section className={section==="servers"?"panel":"panel hidden"} id="servers"><div className="block serverEditor" id="serverEditor"><div className="modehead"><h2 ><svg aria-hidden="true" className="ico i-servers" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 3h16q1.5 0 1.5 1.5v5Q21.5 11 20 11H4q-1.5 0-1.5-1.5v-5Q2.5 3 4 3Zm0 10h16q1.5 0 1.5 1.5v5Q21.5 21 20 21H4q-1.5 0-1.5-1.5v-5Q2.5 13 4 13ZM6 7h.1M6 17h.1M15 7h3m-3 10h3"/></svg>Добавить сервер</h2><div aria-label="Способ добавления" className="switcher" role="group"><button aria-controls="onePane" id="oneMode" onClick={()=>setMulti(false)} aria-pressed={!multi}><svg aria-hidden="true" className="ico i-plus" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Один сервер</button>
+<button aria-controls="manyPane" id="manyMode" onClick={()=>setMulti(true)} aria-pressed={multi}><svg aria-hidden="true" className="ico i-upload" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Массово</button>
+</div>
+</div>
+<div className="method" id="onePane" hidden={multi}><div className="lineFields"><div className="nameField"><label htmlFor="serverName">Название сервера</label><input autoComplete="off" id="serverName" placeholder="Например, Германия 01" value={name} onChange={e=>setName(e.target.value)}/></div>
+<div className="protoField"><label className="check-row detect" htmlFor="autoProtocol"><input id="autoProtocol" type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/>Авто</label><label htmlFor="protocol">Протокол</label><div className="chooser"><select id="protocol" value={auto?(detected||"mixed"):protocol} onChange={e=>{setAuto(false);setProtocol(e.target.value)}}><option value="mixed">Смешанный</option><option value="vless">VLESS</option><option value="vmess">VMess</option><option value="trojan">Trojan</option><option value="shadowsocks">Shadowsocks</option><option value="hysteria2">Hysteria2</option><option value="other">Другой</option></select><svg aria-hidden="true" className="ico i-down" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+</div>
+</div>
+<label htmlFor="config">Конфигурация</label><textarea autoCapitalize="off" autoComplete="off" id="config" placeholder="Демо: используйте только тестовые данные" spellCheck={false} value={config} onChange={e=>setConfig(e.target.value)}/><div className="saveLine"><span className="counter" id="oneInfo" role="status"><svg aria-hidden="true" className="ico i-spark" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M9 4q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8ZM18 2v6M15 5h6M19 15v5M16.5 17.5h5"/></svg><span id="protocolHint">{!auto?"Протокол выбран вручную":detected?"Определён протокол: "+detected.toUpperCase():config?"Проверьте протокол или выберите его вручную":"Протокол определится при вставке ссылки"}</span></span><div className="headActions"><button className="gray" id="resetOne" disabled={!config&&!name&&auto} onClick={()=>{setName("");setConfig("");setAuto(true);setProtocol("mixed")}}>Очистить</button>
+<button id="saveOne" onClick={info}><svg aria-hidden="true" className="ico i-plus" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Добавить сервер</button>
+</div>
+</div>
+<div className="message" id="serverMessage" role="status"/>
+</div>
+<div className="method" id="manyPane" hidden={!multi}><div className="bulk-hint">Поддерживаются VLESS, VMess, Trojan, Shadowsocks и Hysteria2. Вставьте по одной конфигурации на строку. Страна определяется по адресу сервера.</div>
+<label htmlFor="bulkConfigs">VPN-конфигурации</label><textarea className="bulk-area" id="bulkConfigs" placeholder="vless://...\nvmess://...\nss://...\nhysteria2://..." spellCheck={false} value={bulk} onChange={e=>setBulk(e.target.value)}/><div className="microline"><span className="counter" id="bulkStats" role="status">{`Строк: ${lines.length}`}{repeats?` · Повторов: ${repeats}`:""}</span><span className="counter">Одна строка на сервер</span></div>
+<div className="bulk-buttons"><button className="blue" id="bulkCheckButton" onClick={info}>Проверить и оставить рабочие</button>
+<button onClick={info}>Определить страны и показать</button>
+<button className="gray" onClick={()=>setBulk("")}>Очистить</button>
+<button disabled id="bulkAddButton">Добавить все серверы</button>
+</div>
+<div className="progress"><span id="bulkProgress"/></div>
+<div className="message" id="bulkMessage" role="status"/>
+<div className="preview hidden" id="bulkPreview"/>
+</div>
+</div>
+<div className="block" id="serverDirectory" tabIndex={-1}><h2 ><svg aria-hidden="true" className="ico i-servers" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 3h16q1.5 0 1.5 1.5v5Q21.5 11 20 11H4q-1.5 0-1.5-1.5v-5Q2.5 3 4 3Zm0 10h16q1.5 0 1.5 1.5v5Q21.5 21 20 21H4q-1.5 0-1.5-1.5v-5Q2.5 13 4 13ZM6 7h.1M6 17h.1M15 7h3m-3 10h3"/></svg>Список серверов</h2><div className="directoryTools"><div className="field"><svg aria-hidden="true" className="ico i-search" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 1 1 13.6 0ZM15.5 15.5l5 5"/></svg><input aria-keyshortcuts="/" aria-label="Поиск по названию, ID или протоколу" id="serverSearch" placeholder="Название, ID или протокол" title="Нажмите / для поиска, Esc для очистки" type="search" value={serverQ} onChange={e=>setServerQ(e.target.value)}/></div>
+<div className="chooser"><select aria-label="Состояние сервера" id="serverFilter" value={serverMode} onChange={e=>setServerMode(e.target.value)}><option value="all">Все серверы</option><option value="yes">Включённые</option><option value="no">Выключенные</option></select><svg aria-hidden="true" className="ico i-down" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+<button className="gray" id="resetSearch" disabled={!serverQ&&serverMode==="all"} onClick={()=>{setServerQ("");setServerMode("all")}}>Сбросить</button>
+</div>
+<div className="counter" id="filterInfo" role="status">{(serverQ||serverMode!=="all")?"В демо нет данных для поиска.":""}</div>
+<details className="helpInfo"><summary >Как проверить серверы?</summary><div className="bulk-hint">Проверка открывает gstatic.com/generate_204 через каждый сервер. Перед ней запусти BLACKS-check.exe на этом компьютере и выключи VPN.</div>
+</details><div className="bulk-buttons"><button className="blue" id="checkButton" onClick={info}>Проверить серверы</button>
+<button className="green" onClick={info}>Скопировать все конфиги</button>
+<button className="gray" onClick={info}><svg aria-hidden="true" className="ico i-refresh" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M20.5 10A8.5 8.5 0 0 0 5 7l-2 3m0 0V4m0 6h6M3.5 14A8.5 8.5 0 0 0 19 17l2-3m0 0v6m0-6h-6"/></svg>Обновить</button>
+</div>
+<div className="bulk-buttons hidden" id="checkActions" style={{"marginTop": "12px", "alignItems": "center"}}><button className="green" id="copyWorking" onClick={info}>Скопировать рабочие</button>
+<button className="red" id="deleteDead" onClick={info}>Удалить нерабочие</button>
+<label className="check-row"><input id="onlyWorking" type="checkbox"/>Показывать только рабочие</label></div>
+<div className="message" id="serversActionMessage" role="status"/>
+<div className="bulk-hint" style={{"marginTop": "18px"}}>Нажми на страну, чтобы выбрать все её серверы:</div>
+<div className="chips" id="countryChips"/>
+<div className="bulk-buttons" style={{"alignItems": "center", "marginBottom": "12px"}}><span className="muted" id="selectedCount">Выбрано: 0</span><button className="gray need-selection" disabled id="clearPicks">Снять выбор</button>
+<button className="green need-selection" disabled>Скопировать</button>
+<button className="gray need-selection" disabled>Включить</button>
+<button className="gray need-selection" disabled>Выключить</button>
+<button className="red need-selection" disabled>Удалить</button>
+</div>
+<div className="tablewrap"><table ><thead ><tr ><th ><input aria-label="Выбрать все серверы" className="pick" id="pickAll" type="checkbox"/></th><th >ID</th><th >Название</th><th >Протокол</th><th >Статус</th><th >Пинг</th><th >Действия</th></tr></thead><tbody id="serversTable"/></table><div className="empty-state">Нет данных для предпросмотра.</div>
+</div>
+</div>
 </section>
-<section id="bot" class="panel hidden">
- <div class="pagehead"><div><div class="eyebrow">Telegram integration</div><h1>Бот и промокоды</h1><div class="sub">Настройка Telegram-бота, пробного периода и промокодов.</div></div></div>
- <div class="split">
-  <div class="card"><h2>Telegram-бот</h2><div id="botState" class="sub">Загрузка...</div><div class="toolbar" style="margin-top:14px"><button id="setupBot">Подключить / обновить webhook</button><button class="secondary" id="adminLink">Получить ссылку админа</button></div><div id="botMsg" class="msg"></div></div>
-  <div class="card"><h2>Пробный период для новых пользователей</h2><label class="check"><input type="checkbox" id="freeEnabled">Включить выдачу по /start</label><div class="formgrid" style="margin-top:15px"><div class="field"><label>Дней</label><input id="freeDays" type="number" min="1" max="3650" value="7"></div><div class="field"><label>Устройств</label><input id="freeDevices" type="number" min="1" max="10" value="1"></div><button id="saveFree">Сохранить</button></div><div class="hint" id="freeCount"></div><div id="freeMsg" class="msg"></div></div>
- </div>
- <div class="card"><h2>Ручная выдача пробного периода</h2><div class="formgrid"><div class="field"><label>Telegram username</label><input id="trialTarget" placeholder="@username или self"></div><div class="field"><label>Дней</label><input id="trialDays" type="number" min="1" max="3650" value="7"></div><div class="field"><label>Устройств</label><input id="trialDevices" type="number" min="1" max="10" value="1"></div><button id="grantTrial">Выдать пробник</button></div><div class="hint">Для выдачи себе укажи self. Пользователь должен хотя бы один раз запустить бота.</div><div id="trialMsg" class="msg"></div></div>
- <div class="card"><h2>Создать промокод</h2><div class="formgrid"><div class="field"><label>Код (необязательно)</label><input id="promoCode" maxlength="20" placeholder="NEWYEAR"></div><div class="field"><label>Дней</label><input id="promoDays" type="number" min="1" max="3650" value="7"></div><div class="field"><label>Максимум активаций</label><input id="promoUses" type="number" min="1" max="100000" value="10"></div><button id="createPromo">Создать промокод</button></div><div id="promoMsg" class="msg"></div></div>
- <div class="card"><div class="cardhead"><h2>Промокоды</h2><button class="secondary small" id="loadPromos">Обновить</button></div><div class="tablewrap"><table><thead><tr><th>Код</th><th>Дней</th><th>Использовано</th><th>Лимит</th><th>Создан</th><th>Действия</th></tr></thead><tbody id="promosTable"></tbody></table><div id="promosEmpty" class="empty hidden">Промокодов пока нет.</div></div></div>
+<section className={section==="configs"?"panel":"panel hidden"} id="configs"><div className="block"><h2 ><svg aria-hidden="true" className="ico i-configs" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M11 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Управление конфигурациями</h2><div className="bulk-hint">Просмотр и копирование сохранённых конфигураций. Можно скопировать один сервер или сразу все серверы.</div>
+<div className="config-toolbar"><button className="green" onClick={info}>Скопировать все</button>
+<button className="blue" onClick={info}>Скопировать включённые</button>
+<button className="gray" onClick={info}><svg aria-hidden="true" className="ico i-refresh" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M20.5 10A8.5 8.5 0 0 0 5 7l-2 3m0 0V4m0 6h6M3.5 14A8.5 8.5 0 0 0 19 17l2-3m0 0v6m0-6h-6"/></svg>Обновить</button>
+</div>
+<div className="config-toolbar"><input aria-keyshortcuts="/" aria-label="Поиск сервера" id="configSearch" placeholder="Поиск сервера" title="Нажмите / для поиска, Esc для очистки"/><label className="check-row"><input defaultChecked id="showDisabled" type="checkbox"/>Показывать отключённые</label><div className="config-count" id="configCount">Серверов: 0</div>
+</div>
+<div id="configList"><div className="empty-state">Нет данных для предпросмотра.</div>
+</div>
+<div className="message" id="copyMessage" role="status"/>
+</div>
 </section>
+<section className={section==="bot"?"panel":"panel hidden"} id="bot"><div className="block"><h2 ><svg aria-hidden="true" className="ico i-bot" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M21 3 3 10q-2 1 0 2l5 2 9-7-7 8 7 5q1.6 1 2-1L22 4q.3-1.6-1-1Z"/></svg>Telegram-бот</h2><div className="bulk-hint" id="botState">Данные бота появятся после подключения к API.</div>
+<div className="bulk-buttons"><button className="blue" onClick={info}>Подключить бота</button>
+<button className="gray" onClick={info}>Стать админом в боте</button>
+</div>
+<div className="message" id="botMessage" role="status" style={{"overflowWrap": "anywhere"}}/>
+</div>
+<div className="block"><h2 ><svg aria-hidden="true" className="ico i-gift" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 9 4 1 8 3q3 1 4 6 1-5 4-6c4-2 6 6-4 6Z"/></svg>Пробная подписка по /start</h2><div className="bulk-hint" id="freeCount"/>
+<div className="grid"><div ><label htmlFor="freeOn">Включить для новых пользователей</label><input id="freeOn" type="checkbox"/><div className="form-hint">Одна ссылка на аккаунт Telegram</div>
+</div>
+<div ><label htmlFor="freeDays">Срок в днях</label><input id="freeDays" max="3650" min="1" type="number"/></div>
+<div ><label htmlFor="freeDevices">Устройства</label><input id="freeDevices" max="10" min="1" type="number"/></div>
+</div>
+<button onClick={info}>Сохранить</button>
+<div className="message" id="freeMessage" role="status"/>
+</div>
+<div className="block"><h2 ><svg aria-hidden="true" className="ico i-key" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M15 14a6 6 0 1 0-5-5l-8 8v5h5v-3h3v-3l2.5-2.5L15 14ZM16.5 7.5h.1"/></svg>Ручная выдача пробного периода</h2><div className="bulk-hint">Можно выдать пробник себе как администратору или пользователю по @username. Срок и число устройств берутся из настроек пробника выше. Все прежние подписки выбранного пользователя будут полностью отозваны; после /start он сможет активировать новую.</div>
+<div className="grid"><div ><label htmlFor="manualTrialUsername">Имя в Telegram</label><input id="manualTrialUsername" placeholder="@username"/><div className="form-hint">Пользователь должен хотя бы один раз запустить бота.</div>
+</div>
+<div style={{"display": "flex", "alignItems": "flex-end"}}><button className="green" style={{"width": "100%", "marginBottom": "15px"}} onClick={info}>Выдать пользователю</button>
+</div>
+<div style={{"display": "flex", "alignItems": "flex-end"}}><button className="blue" style={{"width": "100%", "marginBottom": "15px"}} onClick={info}>Выдать пробник себе</button>
+</div>
+</div>
+<div className="message" id="manualTrialMessage" role="status"/>
+</div>
+<div className="block"><h2 ><svg aria-hidden="true" className="ico i-plus" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Новый промокод</h2><div className="grid"><div ><label htmlFor="promoCode">Промокод</label><input id="promoCode" maxLength={20} placeholder="NEWYEAR"/><div className="form-hint">Оставьте пустым для случайного кода</div>
+</div>
+<div ><label htmlFor="promoDays">Срок в днях</label><input id="promoDays" max="3650" min="1" type="number" defaultValue="7"/></div>
+<div ><label htmlFor="promoUses">Лимит активаций</label><input id="promoUses" max="100000" min="1" type="number" defaultValue="10"/></div>
+</div>
+<button onClick={info}>+ Создать промокод</button>
+<div className="message" id="promoMessage" role="status"/>
+</div>
+<div className="block"><h2 ><svg aria-hidden="true" className="ico i-list" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Все промокоды</h2><div className="tablewrap"><table ><thead ><tr ><th >Промокод</th><th >Дней</th><th >Использовали</th><th >Статус</th><th >Действия</th></tr></thead><tbody id="promosTable"/></table><div className="empty-state">Нет данных для предпросмотра.</div>
+</div>
+</div>
+</section>
+</div>
 </main>
-</div>
-<div id="modalRoot"></div>
-<script>
-(() => {
- const API='https://trx-api.bloksibloxysdid.workers.dev';
- let adminSecret='', subscriptions=[], servers=[], promos=[], selectedServers=new Set();
- const $=id=>document.getElementById(id);
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const date=v=>v?new Date(Number(v)*1000).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}):'Бессрочно';
- const shortDate=v=>v?new Date(Number(v)*1000).toLocaleDateString('ru-RU'):'Бессрочно';
- const gb=n=>Number(n||0).toFixed(2)+' ГБ';
- function message(id,text,type='ok'){const el=$(id);if(!el)return;el.textContent=text;el.className='msg '+type;el.style.display='block'}
- function clearMessage(id){const el=$(id);if(el){el.textContent='';el.style.display='none'}}
- async function api(path,method='GET',body){
-  const res=await fetch(API+path,{method,headers:{'Authorization':'Bearer '+adminSecret,...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body!==undefined?JSON.stringify(body):undefined,cache:'no-store'});
-  let data={};try{data=await res.json()}catch{}
-  if(!res.ok)throw new Error(data.error||`HTTP ${res.status}`);
-  return data;
- }
- async function login(){
-  const key=$('secret').value.trim();if(!key){message('loginMsg','Введи ADMIN_SECRET','error');return}
-  adminSecret=key;$('loginBtn').disabled=true;
-  try{const h=await fetch(API+'/health',{cache:'no-store'});if(!h.ok)throw new Error('API недоступен');await api('/api/admin/subscriptions');$('loginView').classList.add('hidden');$('app').classList.remove('hidden');$('apiStatus').textContent='API online · v'+(await h.json()).version;await refreshAll()}
-  catch(e){adminSecret='';message('loginMsg',e.message,'error')}
-  finally{$('loginBtn').disabled=false}
- }
- function logout(){adminSecret='';subscriptions=[];servers=[];$('secret').value='';$('app').classList.add('hidden');$('loginView').classList.remove('hidden');$('loginMsg').style.display='none'}
- $('loginBtn').addEventListener('click',login);$('secret').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('logoutBtn').onclick=logout;
- function switchTab(tab){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='subscriptions')loadSubs();if(tab==='servers')loadServers();if(tab==='configs')renderConfigs();if(tab==='bot'){loadBot();loadPromos()}}
- document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
- async function refreshAll(){await Promise.allSettled([loadSubs(),loadServers(),loadBot(),loadPromos()]);}
- $('refreshBtn').onclick=refreshAll;
- async function loadSubs(){try{const d=await api('/api/admin/subscriptions');subscriptions=d.subscriptions||[];renderSubs();const active=subscriptions.filter(x=>x.status==='active').length;$('sTotal').textContent=subscriptions.length;$('sActive').textContent=active;$('sOff').textContent=subscriptions.length-active;$('sServers').textContent=servers.filter(x=>Number(x.enabled)).length}catch(e){message('subsMsg',e.message,'error')}}
- function statusPill(s){const labels={active:'Активна',expired:'Истекла',blocked:'Заблокирована',limited:'Лимит исчерпан',revoked:'Отозвана'};return `<span class="pill ${esc(s)}">${labels[s]||esc(s)}</span>`}
- function renderSubs(){
-  const q=$('subSearch').value.trim().toLowerCase(),f=$('subFilter').value;
-  const rows=subscriptions.filter(s=>(!q||String(s.id).includes(q)||String(s.tg_name||'').toLowerCase().includes(q))&&(f==='all'||s.status===f));
-  $('subsTable').innerHTML=rows.map(s=>{const limit=Number(s.traffic_limit_gb||0),used=Number(s.traffic_used_gb||0);return `<tr><td><b>#${s.id}</b><div class="muted">${esc(s.tg_name||'Не привязан Telegram')}</div></td><td>${statusPill(s.status)}</td><td>${esc(shortDate(s.expires_at))}</td><td>${Number(s.devices_used||0)} / ${Number(s.max_devices||1)}</td><td>${limit?`${gb(used)} / ${gb(limit)}`:'Безлимит'}</td><td><div class="actions"><button class="secondary small" data-act="details" data-id="${s.id}">Управлять</button><button class="danger small" data-act="revoke" data-id="${s.id}">Отозвать</button></div></td></tr>`}).join('');
-  $('subsEmpty').classList.toggle('hidden',rows.length>0);
- }
- $('subSearch').oninput=renderSubs;$('subFilter').onchange=renderSubs;$('loadSubs').onclick=loadSubs;
- $('createSub').onclick=async()=>{clearMessage('createMsg');try{const d=await api('/api/admin/subscriptions','POST',{plan:$('newPlan').value,max_devices:Number($('newDevices').value),traffic_limit_gb:Number($('newTraffic').value)});message('createMsg',`Подписка #${d.id} создана.\nСсылка: ${d.subscription_url}\n\nСкопируй ссылку и передай пользователю.`);await loadSubs()}catch(e){message('createMsg',e.message,'error')}};
- $('subsTable').onclick=async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=Number(b.dataset.id),act=b.dataset.act;if(act==='revoke'){if(!confirm(`Отозвать подписку #${id}? Ссылка останется, но будет показывать неактивную подписку.`))return;try{await api(`/api/admin/subscriptions/${id}/revoke`,'POST');await loadSubs()}catch(e){message('subsMsg',e.message,'error')}}else openSub(id)};
- async function openSub(id){
-  const s=subscriptions.find(x=>Number(x.id)===id);if(!s)return;
-  let devices=[];try{devices=(await api(`/api/admin/subscriptions/${id}/devices`)).devices||[]}catch{}
-  const html=`<div class="modalback" id="modalBack"><div class="modal"><div class="modalhead"><h2>Подписка #${id}</h2><button class="secondary small" id="closeModal">Закрыть</button></div><p class="sub">Статус: ${statusPill(s.status)} · Создана: ${esc(date(s.created_at))}</p>
-   <div class="formgrid" style="margin:18px 0"><div class="field"><label>Продлить на дней</label><input id="extendDays" type="number" min="1" max="3650" value="30"></div><button id="extendBtn">Продлить</button><div class="field"><label>Лимит трафика, ГБ (0 = безлимит)</label><input id="trafficLimitEdit" type="number" min="0" value="${Number(s.traffic_limit_gb||0)}"></div><button class="secondary" id="saveTraffic">Сохранить лимит</button></div>
-   <div class="toolbar"><button class="secondary small" id="resetTraffic">Сбросить использованный трафик</button><button class="secondary small" id="newLink">Перевыпустить ссылку</button><button class="secondary small" id="inviteLink">Создать приглашение в бот</button><button class="danger small" id="unlinkTelegram">Отвязать Telegram</button></div>
-   <h3>Устройства</h3><div id="deviceList" class="device-list">${devices.length?devices.map(d=>`<div class="device"><span>${esc(d.name)}<small class="muted"> · ${esc(date(d.last_seen))}</small></span><button class="danger small" data-device="${d.id}">Удалить</button></div>`).join(''):'<div class="muted">Устройств нет.</div>'}</div>
-   <h3 style="margin-top:20px">Назначенные серверы</h3><div id="assignList" class="device-list">Загрузка...</div><div id="subModalMsg" class="msg"></div></div></div>`;
-  $('modalRoot').innerHTML=html;$('closeModal').onclick=()=>$('modalRoot').innerHTML='';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')$('modalRoot').innerHTML=''};
-  const run=async(fn)=>{try{await fn();message('subModalMsg','Готово');}catch(e){message('subModalMsg',e.message,'error')}};
-  $('extendBtn').onclick=()=>run(async()=>{await api(`/api/admin/subscriptions/${id}/extend`,'POST',{days:Number($('extendDays').value)});await loadSubs()});
-  $('saveTraffic').onclick=()=>run(async()=>{await api(`/api/admin/subscriptions/${id}/traffic`,'PATCH',{limit_gb:Number($('trafficLimitEdit').value)});await loadSubs()});
-  $('resetTraffic').onclick=()=>run(async()=>{await api(`/api/admin/subscriptions/${id}/reset-traffic`,'POST');await loadSubs()});
-  $('newLink').onclick=()=>run(async()=>{const d=await api(`/api/admin/subscriptions/${id}/new-link`,'POST');message('subModalMsg','Новая ссылка:\n'+d.subscription_url)});
-  $('inviteLink').onclick=()=>run(async()=>{const d=await api(`/api/admin/subscriptions/${id}/invite`,'POST');message('subModalMsg','Ссылка-приглашение:\n'+d.link)});
-  $('unlinkTelegram').onclick=()=>run(async()=>{if(!confirm('Отвязать Telegram от подписки?'))return;await api(`/api/admin/subscriptions/${id}/telegram`,'DELETE');await loadSubs()});
-  $('deviceList').onclick=e=>{const b=e.target.closest('[data-device]');if(b)run(async()=>{await api(`/api/admin/subscriptions/${id}/devices/${b.dataset.device}`,'DELETE');openSub(id)})};
-  $('assignList').innerHTML=`<div class="hint">Worker позволяет сохранить назначение серверов, но не предоставляет GET-маршрут для чтения текущего назначения. Отметь нужные серверы и сохрани новый список. Если оставить всё пустым, подписка будет получать все включённые серверы.</div>`+servers.map(v=>`<label class="check device"><span>${esc(v.name)} <small class="muted">#${v.id}</small></span><input type="checkbox" data-server-id="${v.id}"></label>`).join('')+`<button id="saveAssigned" style="margin-top:10px">Сохранить назначение серверов</button>`;$('saveAssigned').onclick=()=>run(async()=>{const server_ids=[...document.querySelectorAll('[data-server-id]:checked')].map(x=>Number(x.dataset.serverId));await api(`/api/admin/subscriptions/${id}/servers`,'PUT',{server_ids})})
- }
- async function loadServers(){try{const d=await api('/api/admin/servers');servers=d.servers||[];renderServers();renderConfigs();$('sServers').textContent=servers.filter(x=>Number(x.enabled)).length}catch(e){message('serversMsg',e.message,'error')}}
- function filteredServers(){const q=$('serverSearch').value.toLowerCase(),f=$('serverFilter').value;return servers.filter(s=>(!q||`${s.id} ${s.name} ${s.protocol}`.toLowerCase().includes(q))&&(f==='all'||String(Number(s.enabled))===f))}
- function renderServers(){const rows=filteredServers();$('serversTable').innerHTML=rows.map(s=>`<tr><td><input type="checkbox" data-pick="${s.id}" ${selectedServers.has(s.id)?'checked':''}></td><td>#${s.id}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.protocol)}</td><td><span class="pill ${Number(s.enabled)?'active':'revoked'}">${Number(s.enabled)?'Включён':'Выключен'}</span></td><td class="serverconfig code" title="${esc(s.config)}">${esc(s.config)}</td><td><div class="actions"><button class="secondary small" data-toggle="${s.id}">${Number(s.enabled)?'Выключить':'Включить'}</button><button class="danger small" data-delete="${s.id}">Удалить</button></div></td></tr>`).join('');$('serversEmpty').classList.toggle('hidden',rows.length>0);$('serverSelected').textContent='Выбрано: '+selectedServers.size}
- $('serverSearch').oninput=renderServers;$('serverFilter').onchange=renderServers;$('loadServers').onclick=loadServers;
- $('addServer').onclick=async()=>{try{await api('/api/admin/servers','POST',{name:$('serverName').value.trim(),protocol:$('serverProto').value,config:$('serverConfig').value.trim()});$('serverName').value='';$('serverConfig').value='';message('serverMsg','Сервер добавлен.');await loadServers()}catch(e){message('serverMsg',e.message,'error')}};
- $('serversTable').onchange=e=>{const c=e.target.closest('[data-pick]');if(c){const id=Number(c.dataset.pick);c.checked?selectedServers.add(id):selectedServers.delete(id);$('serverSelected').textContent='Выбрано: '+selectedServers.size}};
- $('pickAll').onchange=e=>{filteredServers().forEach(s=>e.target.checked?selectedServers.add(s.id):selectedServers.delete(s.id));renderServers()};
- $('serversTable').onclick=async e=>{const t=e.target.closest('[data-toggle]'),d=e.target.closest('[data-delete]');try{if(t){const s=servers.find(x=>x.id===Number(t.dataset.toggle));await api(`/api/admin/servers/${s.id}`,'PATCH',{enabled:!Number(s.enabled)})}if(d){if(!confirm('Удалить сервер?'))return;await api(`/api/admin/servers/${d.dataset.delete}`,'DELETE')}await loadServers()}catch(err){message('serversMsg',err.message,'error')}};
- async function bulk(action){if(!selectedServers.size){message('serversMsg','Сначала выбери серверы.','error');return}if(action==='delete'&&!confirm('Удалить выбранные серверы?'))return;try{await api('/api/admin/servers/bulk','POST',{ids:[...selectedServers],action});selectedServers.clear();await loadServers()}catch(e){message('serversMsg',e.message,'error')}}
- $('bulkEnable').onclick=()=>bulk('enable');$('bulkDisable').onclick=()=>bulk('disable');$('bulkDelete').onclick=()=>bulk('delete');
- function renderConfigs(){const q=($('configSearch')?.value||'').toLowerCase(),show=$('showDisabled')?.checked!==false;const list=servers.filter(s=>(show||Number(s.enabled))&&(!q||`${s.name} ${s.protocol} ${s.id}`.toLowerCase().includes(q)));$('configList').innerHTML=list.length?list.map(s=>`<div class="device" style="margin:8px 0;align-items:flex-start"><div style="min-width:0;flex:1"><b>${esc(s.name)}</b> <span class="pill ${Number(s.enabled)?'active':'revoked'}">${Number(s.enabled)?'Включён':'Выключен'}</span><div class="code">${esc(s.config)}</div></div><button class="secondary small" data-copy="${s.id}">Копировать</button></div>`).join(''):'<div class="empty">Конфигурации не найдены.</div>'}
- $('configSearch').oninput=renderConfigs;$('showDisabled').onchange=renderConfigs;$('loadConfigs').onclick=loadServers;
- async function copyText(v){try{await navigator.clipboard.writeText(v);return true}catch{return false}}
- $('configList').onclick=async e=>{const b=e.target.closest('[data-copy]');if(b){const s=servers.find(x=>x.id===Number(b.dataset.copy));message('configMsg',await copyText(s.config)?'Конфигурация скопирована.':'Не удалось скопировать.','ok')}};
- $('copyAll').onclick=async()=>message('configMsg',await copyText(servers.map(s=>s.config).join('\n'))?'Все конфигурации скопированы.':'Не удалось скопировать.');
- $('copyEnabled').onclick=async()=>message('configMsg',await copyText(servers.filter(s=>Number(s.enabled)).map(s=>s.config).join('\n'))?'Конфигурации включённых серверов скопированы.':'Не удалось скопировать.');
- async function loadBot(){try{const d=await api('/api/admin/bot');$('botState').innerHTML=`Статус: ${d.token_set?'токен задан':'токен не задан'} · Бот: ${d.username?'@'+esc(d.username):'не подключён'} · Администратор привязан: ${d.admin_linked?'да':'нет'}`;$('freeEnabled').checked=!!d.free.enabled;$('freeDays').value=d.free.days;$('freeDevices').value=d.free.devices;$('freeCount').textContent=`Пробных периодов выдано: ${d.free_issued}`;$('trialDays').value=d.free.days;$('trialDevices').value=d.free.devices}catch(e){message('botMsg',e.message,'error')}}
- $('setupBot').onclick=async()=>{try{const d=await api('/api/admin/bot/setup','POST',{});message('botMsg','Бот подключён: @'+d.username);loadBot()}catch(e){message('botMsg',e.message,'error')}};
- $('adminLink').onclick=async()=>{try{const d=await api('/api/admin/bot/admin-link','POST',{});message('botMsg','Ссылка для привязки администратора (действует 15 минут):\n'+d.link)}catch(e){message('botMsg',e.message,'error')}};
- $('saveFree').onclick=async()=>{try{await api('/api/admin/bot/free','POST',{enabled:$('freeEnabled').checked,days:Number($('freeDays').value),devices:Number($('freeDevices').value)});message('freeMsg','Настройки пробного периода сохранены.');loadBot()}catch(e){message('freeMsg',e.message,'error')}};
- $('grantTrial').onclick=async()=>{try{const d=await api('/api/admin/bot/trial','POST',{target:$('trialTarget').value.trim(),days:Number($('trialDays').value),devices:Number($('trialDevices').value)});message('trialMsg',`Пробник выдан: ${d.target}, ${d.days} дн., устройств: ${d.devices}. Отозвано старых подписок: ${d.revoked}.`)}catch(e){message('trialMsg',e.message,'error')}};
- async function loadPromos(){try{const d=await api('/api/admin/promos');promos=d.promos||[];renderPromos()}catch(e){message('promoMsg',e.message,'error')}}
- function renderPromos(){$('promosTable').innerHTML=promos.map(p=>`<tr><td><b>${esc(p.code)}</b></td><td>${p.days}</td><td>${p.used}</td><td>${p.max_uses}</td><td>${esc(shortDate(p.created_at))}</td><td><button class="danger small" data-promo-delete="${p.id}">Удалить</button></td></tr>`).join('');$('promosEmpty').classList.toggle('hidden',promos.length>0)}
- $('loadPromos').onclick=loadPromos;$('createPromo').onclick=async()=>{try{const d=await api('/api/admin/promos','POST',{code:$('promoCode').value.trim(),days:Number($('promoDays').value),max_uses:Number($('promoUses').value)});message('promoMsg',`Промокод ${d.code} создан.`);$('promoCode').value='';await loadPromos()}catch(e){message('promoMsg',e.message,'error')}};
- $('promosTable').onclick=async e=>{const b=e.target.closest('[data-promo-delete]');if(!b)return;if(!confirm('Удалить промокод?'))return;try{await api(`/api/admin/promos/${b.dataset.promoDelete}`,'DELETE');await loadPromos()}catch(err){message('promoMsg',err.message,'error')}};
+{notice>0&&<div className="notice" role="status">{window.apiNotice||""}</div>}</div></FrameRoot>}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);</script><script>
+(()=>{
+const API='https://trx-api.bloksibloxysdid.workers.dev';let secret='';
+const $=s=>document.querySelector(s);
+function message(id,text,error=false){const el=$('#'+id);if(el){el.textContent=text;el.style.color=error?'var(--chart-5)':'var(--chart-2)';}}
+async function req(path,opts={}){const res=await fetch(API+path,{...opts,headers:{'Authorization':'Bearer '+secret,'Content-Type':'application/json',...(opts.headers||{})}});let data={};try{data=await res.json()}catch{}if(!res.ok)throw Error(data.error||('HTTP '+res.status));return data;}
+function date(v){if(!v)return 'Бессрочно';const n=Number(v);return new Date((n<1e12?n*1000:n)).toLocaleDateString('ru-RU');}
+function status(s){const map={active:'Активна',limited:'Лимит исчерпан',blocked:'Заблокирована',revoked:'Отозвана',expired:'Истекла'};return map[s]||s||'—';}
+function cell(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadSubs(){const d=await req('/api/admin/subscriptions');const arr=Array.isArray(d)?d:(d.subscriptions||d.data||[]);$('#total').textContent=arr.length;$('#active').textContent=arr.filter(x=>x.status==='active').length;$('#subsTable').innerHTML=arr.map(x=>`<tr><td>#${cell(x.id)}</td><td><span class="status-${x.status==='active'?'active':x.status==='limited'?'limited':x.status==='revoked'?'revoked':'other'}">${cell(status(x.status))}</span></td><td>${cell(date(x.expires_at))}</td><td>${cell(date(x.created_at))}</td><td>${cell(x.devices_used??x.devices??0)} / ${cell(x.max_devices??1)}</td><td>${Number(x.traffic_limit_bytes||0)===0?'Безлимит':`${(Number(x.traffic_used_bytes||0)/1073741824).toFixed(2)} / ${(Number(x.traffic_limit_bytes||0)/1073741824).toFixed(0)} ГБ`}</td><td>${cell(x.tg_name||x.telegram||'—')}</td><td class="actions"><button class="gray" data-sub-revoke="${cell(x.id)}">Отозвать</button></td></tr>`).join('');$('#noSubs').hidden=arr.length>0;}
+async function loadServers(){const d=await req('/api/admin/servers');const arr=Array.isArray(d)?d:(d.servers||d.data||[]);$('#serversCount').textContent=arr.filter(x=>x.enabled!==false&&x.enabled!==0).length;$('#serversTable').innerHTML=arr.map(x=>`<tr><td><input type="checkbox" data-server-pick="${cell(x.id)}"></td><td>${cell(x.id)}</td><td>${cell(x.name)}</td><td>${cell(x.protocol||'—')}</td><td>${x.enabled===false||x.enabled===0?'Выключен':'Включён'}</td><td>—</td><td class="actions"><button class="gray" data-server-toggle="${cell(x.id)}" data-enabled="${x.enabled===false||x.enabled===0?'0':'1'}">${x.enabled===false||x.enabled===0?'Включить':'Выключить'}</button><button class="red" data-server-delete="${cell(x.id)}">Удалить</button></td></tr>`).join('');const configs=$('#configList');configs.innerHTML=arr.map(x=>`<div class="config-card"><div class="config-card-head"><div><div class="config-name">${cell(x.name)}</div><div class="config-meta">#${cell(x.id)} · ${cell(x.protocol||'—')}</div></div><button class="green" data-copy-config="${cell(x.id)}">Копировать</button></div><div class="config-content"><textarea readonly>${cell(x.config||'')}</textarea></div></div>`).join('')||'<div class="empty-state">Нет серверов.</div>';$('#configCount').textContent='Серверов: '+arr.length;}
+async function refresh(){await Promise.all([loadSubs(),loadServers()]);}
+function showError(err){window.apiNotice=err.message||String(err);const n=$('.notice');if(n){n.textContent=window.apiNotice;n.style.color='var(--chart-5)';n.hidden=false;}message('createMessage',window.apiNotice,true);}
+document.addEventListener('click',async e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.id==='connectBtn'){e.preventDefault();e.stopImmediatePropagation();secret=$('#secret').value.trim();if(!secret){message('loginMessage','Введите ADMIN_SECRET',true);return;}b.disabled=true;try{await req('/api/admin/subscriptions');$('#login').classList.add('hidden');$('#dashboard').classList.remove('hidden');$('#status').textContent='Подключено';$('#status').classList.add('online');await refresh();}catch(err){message('loginMessage',err.message,true);}finally{b.disabled=false;}return;}
+if(b.id==='refreshAll'||b.textContent.trim()==='Обновить'){e.preventDefault();try{await refresh();}catch(err){showError(err);}return;}
+if(b.textContent.includes('Создать ключ')){e.preventDefault();try{const d=await req('/api/admin/subscriptions',{method:'POST',body:JSON.stringify({plan:$('#plan').value,max_devices:Number($('#devices').value),traffic_limit_gb:Number($('#trafficLimit').value)})});message('createMessage',`Создана подписка #${d.id}\n${d.subscription_url||''}`);await loadSubs();}catch(err){message('createMessage',err.message,true);}return;}
+if(b.id==='saveOne'){e.preventDefault();try{await req('/api/admin/servers',{method:'POST',body:JSON.stringify({name:$('#serverName').value,config:$('#config').value,protocol:$('#protocol').value})});message('serverMessage','Сервер добавлен');$('#serverName').value='';$('#config').value='';await loadServers();}catch(err){showError(err);}return;}
+if(b.hasAttribute('data-sub-revoke')){if(!confirm('Отозвать подписку #'+b.dataset.subRevoke+'?'))return;try{await req('/api/admin/subscriptions/'+b.dataset.subRevoke+'/revoke',{method:'POST'});await loadSubs();}catch(err){showError(err);}return;}
+if(b.hasAttribute('data-server-toggle')){try{await req('/api/admin/servers/'+b.dataset.serverToggle,{method:'PATCH',body:JSON.stringify({enabled:b.dataset.enabled==='0'})});await loadServers();}catch(err){showError(err);}return;}
+if(b.hasAttribute('data-server-delete')){if(!confirm('Удалить сервер?'))return;try{await req('/api/admin/servers/'+b.dataset.serverDelete,{method:'DELETE'});await loadServers();}catch(err){showError(err);}return;}
+if(b.hasAttribute('data-copy-config')){const row=b.closest('.config-card');try{await navigator.clipboard.writeText(row.querySelector('textarea').value);b.textContent='Скопировано';}catch(err){showError(err);}return;}
+},true);
+window.addEventListener('DOMContentLoaded',()=>{const login=$('#login .entry');if(login&&!$('#loginMessage')){const p=document.createElement('div');p.id='loginMessage';p.className='message';p.style.marginTop='12px';login.append(p);}const reveal=$('#reveal');reveal?.addEventListener('click',()=>{$('#secret').type=$('#secret').type==='password'?'text':'password';});$('#secret')?.addEventListener('keydown',e=>{if(e.key==='Enter')$('#connectBtn').click();});});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
