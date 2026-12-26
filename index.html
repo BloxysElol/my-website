@@ -73,7 +73,7 @@ main{padding:28px 0 70px}.pagehead{display:flex;justify-content:space-between;al
 <div id="modalRoot"></div>
 <script>
 (() => {
- const API='https://api.trxx.is-pro.dev';
+ const API='https://trx-api.bloksibloxysdid.workers.dev';
  let adminSecret='', subscriptions=[], servers=[], promos=[], selectedServers=new Set();
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
