@@ -723,4 +723,53 @@ $('.appearance').prepend(btn('⌘','gray square',palette),btn('❄','gray square
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();palette()}if(e.key==='Escape')close()});
 })()}catch(e){console.error(e)}
 </script>
+<script>
+// ===== Проверка серверов через программу BlacksChecker на этом компьютере =====
+try{(()=>{
+const APP='http://127.0.0.1:47821',results=new Map();
+const NOAPP='Приложение не запущено. Открой BlacksChecker.exe, не закрывай окно и нажми ещё раз. Если браузер спросит доступ к локальной сети, нажми «Разрешить».';
+let busy=false;
+const call=async(path,body)=>{let r;try{r=await fetch(APP+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})}catch{throw Error(NOAPP)}
+  if(!r.ok)throw Error('Приложение отклонило запрос (ошибка '+r.status+').');return r.json()};
+const label=r=>!r?null:r.status==='ok'?['✅ Работает · '+r.ms+' мс','status-active']:r.status==='fail'?['❌ Не работает','status-revoked']:r.status==='wait'?['⏳ Проверяю…','status-other']:['⚠️ Не проверен','status-other'];
+const test=async(items,msg,paint)=>{
+  if(busy)return say(msg,'Проверка уже идёт, подожди.');
+  if(!items.length)return say(msg,'Нечего проверять.',true);
+  busy=true;
+  try{
+    const ping=await call('/ping');
+    if(!ping.online)throw Error('На компьютере нет доступа к www.gstatic.com. Проверь интернет.');
+    let done=0,next=0,stopped=false;const count={ok:0,fail:0,skip:0};
+    const worker=async()=>{while(!stopped&&next<items.length){const c=items[next++];results.set(c,{status:'wait'});paint();
+      try{const r=await call('/check',{config:c});results.set(c,r);count[r.status]++}catch(e){stopped=true;results.delete(c);paint();throw e}
+      paint();say(msg,'Проверено '+(++done)+' из '+items.length)}};
+    say(msg,'Проверяю '+items.length+'… Выключи VPN на этом компьютере, иначе результат будет неверным.');
+    await Promise.all([1,2,3,4].map(worker));
+    say(msg,'Готово. Работают: '+count.ok+', не работают: '+count.fail+', не проверены: '+count.skip+'.');
+  }catch(e){for(const [k,v] of results)if(v.status==='wait')results.delete(k);paint();say(msg,e.message,true);alert(e.message)}
+  finally{busy=false}
+};
+
+// список серверов
+const paintRows=()=>[...$('#serversTable').rows].forEach(tr=>{const s=servers.find(x=>x.id===+tr.cells[1].textContent.slice(1));if(!s)return;
+  const r=results.get(s.config),l=label(r);if(!l)return;
+  const on=el('div',{className:'muted',textContent:s.enabled?'Включён':'Выключен'});
+  tr.cells[4].replaceChildren(el('span',{className:l[1],textContent:' '+l[0]}),...(r.reason?[el('div',{className:'muted',textContent:r.reason})]:[]),on)});
+const prev=render;
+render=()=>{prev();[...$('#serversTable').rows].forEach(tr=>{const s=servers.find(x=>x.id===+tr.cells[1].textContent.slice(1));
+  if(s)tr.querySelector('.actions')?.prepend(btn('Проверить','green',()=>test([s.config],'serversActionMessage',paintRows)))});paintRows()};
+const m='serversActionMessage';
+$('#'+m).before(el('div',{className:'bulk-buttons extras'},
+  btn('Проверить все серверы','green',()=>test(servers.map(s=>s.config),m,paintRows)),
+  btn('Проверить выбранные','gray',()=>test(servers.filter(s=>picked.has(s.id)).map(s=>s.config),m,paintRows))));
+
+// проверка вставленных конфигов до добавления
+const panel=(anchor,msg,read)=>{const out=el('div');let list=[];
+  const paint=()=>out.replaceChildren(...list.map((c,i)=>{const r=results.get(c),l=label(r)||['—','status-other'];
+    return el('div',{className:'pickrow'},el('span',{className:l[1],textContent:' '+l[0]}),el('span',{textContent:nameOf(c,i+1)}),el('small',{className:'muted',textContent:r?.reason||''}))}));
+  anchor.before(el('div',{className:'bulk-buttons extras'},btn('Проверить сервер','green',()=>{if(busy)return;list=read();list.forEach(c=>results.delete(c));paint();test(list,msg,paint)})),out)};
+panel($('#serverMessage'),'serverMessage',()=>val('config')?[val('config')]:[]);
+panel($('#bulkMessage'),'bulkMessage',lines);
+})()}catch(e){console.error(e)}
+</script>
 </div></body></html>
